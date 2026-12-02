@@ -457,11 +457,12 @@ ${NOW}
 <p class="core">Zu zweit wählt ihr ein Werkzeug und eine Idee und füllt den Bauplan aus. Ein guter Bauplan spart euch später viele Runden.</p>
 
 <h2>Werkzeug</h2>
-<p>Heute arbeiten wir mit <strong>Gemini Canvas</strong>. Wer Claude schon nutzt, darf dabei bleiben. Die anderen Werkzeuge sind zum Nachlesen.</p>
+<p>Heute arbeiten wir mit <strong>Gemini Canvas</strong>. Wer Claude oder Copilot schon nutzt, darf dabei bleiben. Die anderen Werkzeuge sind zum Nachlesen.</p>
 <div class="tablewrap"><table>
 <tr><th>Werkzeug</th><th>Kosten</th><th>Gut zu wissen</th></tr>
 <tr><td><strong>Gemini Canvas</strong><span class="badge">empfohlen</span></td><td>Gratis mit Google-Konto</td><td>Live-Vorschau der App. Unter dem Eingabefeld «Canvas» wählen. Mit demselben Konto auch Bilder und Musik. Die Gratislimiten schwanken je nach Auslastung.</td></tr>
 <tr><td><strong>Claude</strong> (Artefakte)</td><td>Gratis mit Konto</td><td>Sehr gute Code-Qualität. Im Gratisplan ist die Anzahl Nachrichten begrenzt, das kann beim Verbessern knapp werden.</td></tr>
+<tr><td><strong>Copilot</strong> (Microsoft 365)</td><td>Gratis mit Schulkonto</td><td>In vielen Schulen schon vorhanden. Mit Schulkonto bleiben die Daten bei der Schule und werden nicht fürs Training genutzt. Ergebnisse erscheinen direkt im Chat. Was möglich ist, hängt von den Einstellungen der Schule ab.</td></tr>
 <tr><td><strong>Google AI Studio</strong></td><td>Gratis mit Google-Konto</td><td>Eigener Bereich zum App-Bauen, etwas technischer als Canvas.</td></tr>
 <tr><td><strong>ChatGPT</strong></td><td>Gratis mit Konto</td><td>Code-Blöcke zeigen eine Vorschau für HTML. Im Gratisplan mit Werbung, und die Daten werden standardmässig fürs Training genutzt (in den Einstellungen abschaltbar).</td></tr>
 <tr><td><strong>Lovable</strong></td><td>Gratis: 5 Credits pro Tag</td><td>Baut ganze Web-Apps mit Datenbank. Die Gratis-Credits reichen für 2 bis 4 Schritte, für heute zu wenig. Lehrpersonen erhalten 50 % Rabatt auf Pro.</td></tr>
@@ -639,6 +640,17 @@ ${READ}
 <tr><td><strong>Eigener Link mit QR-Code</strong></td><td>Die HTML-Datei bei einem Dienst wie ${L("LernAppIt","https://www.lernapp.it/")} hochladen.</td><td>Lernende</td><td>Kein Konto für Lernende, QR-Code scannen genügt. Datenschutz des Dienstes prüfen.</td></tr>
 </table></div>
 
+<h2>Mit dem iPad</h2>
+<p>Auf dem iPad lässt sich eine HTML-Datei nicht einfach per Doppelklick öffnen. Diese Wege funktionieren:</p>
+<ul>
+<li><strong>Teams:</strong> Datei im Team teilen, die Lernenden öffnen sie dort.</li>
+<li><strong>Taskcards:</strong> HTML-Datei in einem Post hochladen. Ein Klick öffnet sie in einem neuen Tab, die Adresse lässt sich als Link oder QR-Code weitergeben.</li>
+<li><strong>LearningView:</strong> als Datei hochladen. Sie öffnet sich innerhalb von LearningView, allerdings nicht im ganzen Bildschirm.</li>
+<li><strong>Google Sites:</strong> neue Seite anlegen, «Einbetten» wählen und den Code hineinkopieren. Pro Thema eine Site, pro Unterthema ein Menüpunkt.</li>
+<li><strong>App «HTML Local Library»:</strong> importiert lokale HTML-Dateien und öffnet sie in Safari, gratis und ohne Werbung.</li>
+</ul>
+<p class="src">Tipps aus der VisibleVibe-Community, November 2026</p>
+
 <h2>Der professionelle Weg: GitHub</h2>
 <p>Stellt euch GitHub als Ordner im Netz vor, der sich jede Fassung eurer Dateien merkt. Viele Lehrpersonen legen ihre Tools dort ab, auch das Jeopardy-Spiel von vorhin.</p>
 <ol class="steps">
@@ -738,16 +750,15 @@ ${P("Medien in die eigene App holen", `Füge der App einen Bereich «Eigene Medi
 <p class="core">Weiterbauen oder etwas Neues wagen. Zuerst seht ihr Apps, die Lehrpersonen schon gebaut haben. Danach folgen Fragen für eure eigene Idee und Vorlagen für bestimmte Projektarten.</p>
 
 <h2>Schon umgesetzt</h2>
-${DB([["ueben","Üben"],["schreiben","Schreiben"],["spiel","Spiel"],["alltag","Klassenalltag"],["barriere","Barrierefreiheit"]],[
+${DB([["ueben","Üben"],["schreiben","Schreiben"],["spiel","Spiel"],["alltag","Klassenalltag"]],[
+ {t:"ueben",h:"Vokaboom",p:"Eigene Englisch-Vokabeln einfügen, das Tool macht daraus Bild-Lernkarten, Zuordnungsspiele, Ausspracheübungen, ein Diktat und einen Schreibtest. Die Wortliste lässt sich jede Woche austauschen.",src:L("vokaboom.fabulousteaching.ch","https://vokaboom.fabulousteaching.ch/")+" · "+L("Vorstellung als Instagram-Reel","https://www.instagram.com/reel/DgNsxXHBPm9/"),tags:["Englisch"]},
+ {t:"ueben",h:"Touchpad-Training",p:"Acht Übungen zum Touchpad mit Jump & Run und Diplom, für Kinder, die bisher nur Touchscreens kennen. Läuft offline und speichert keine Namen. Mit Claude Code gebaut, als Ersatz für das frühere Flash-Programm Toniklix.",src:L("Touchpad-Spiel","https://baenni-coder.github.io/touchpadgame/")+" · Andreas Bänninger, PICTS · CC BY-SA 4.0",tags:["M&I","Zyklus 1–2"]},
+ {t:"spiel",h:"misGame",p:"Eine Spielwelt im Browser: Lernende sprechen mit Figuren, lösen Quests und programmieren Roboter ähnlich wie in Scratch. Eigene Welten lassen sich bauen und teilen. Entstanden, weil dem Entwickler im RPG Playground Audioaufnahmen fehlten. Beta-Version.",src:L("misGame auf eduGaming.ch","https://edugaming.ch/materialien/misgame.html")+" · Adrian Degonda, vorgestellt in der VisibleVibe-Community",tags:["Informatik","Sprache"]},
  {t:"schreiben",h:"Wurfgeschichten",p:"Ein digitaler Würfel für den Beamer: Ein bis sechs Würfel zeigen Bilder, dazu auf Wunsch eine Schreibsituation, etwa der letzte Tagebucheintrag eines Schneemanns im Frühling. Über 600 Bilder und 300 Schreibanlässe, ohne Anmeldung und ohne Werbung.",src:L("Felix Haas auf LinkedIn","https://www.linkedin.com/posts/felixhaas8352_deutschunterricht-schreibfaemrderung-unterrichtsideen-share-7530929149469691904-RiE5/"),tags:["Deutsch","Zyklus 3"]},
+ {t:"spiel",h:"Escape Rooms von Studierenden",p:"Acht Gruppen bauten mit Claude, ChatGPT oder Gemini Lernspiele zum wissenschaftlichen Schreiben und spielten danach die Spiele der anderen. Darunter «Submit Before Midnight»: drei Codes in zehn Minuten, sonst bleibt das Manuskript gesperrt. Die Spiele sind auf GitHub frei verfügbar.",src:L("Barbara Geyer: Furchtdidaktik und KI","https://barbarageyer.substack.com/p/furchtdidaktik-und-ki"),tags:["Hochschule","Escape Room"]},
  {t:"spiel",h:"Jeopardy",p:"Ein Quizspiel für die Klasse mit Kategorien und Punkten, gebaut mit Gemini. Das Projekt von vorhin.",src:L("Sabrina Meier auf GitHub","https://github.com/SabrinaAlexM/jeopardy-vibecoding/tree/main"),tags:["alle Fächer"]},
- {t:"ueben spiel",h:"Fachwortschatz-Trainer und Geschichts-Adventure",p:"Fachbegriffe üben mit Karten und Wiederholung, oder historische Situationen in einem Entscheidungsspiel durchleben.",src:L("Pölert: Vibe Coding im Unterricht","https://unterrichten.digital/2026/07/13/ki-vibe-coding-schule-unterricht/"),tags:["Zyklus 3"]},
- {t:"ueben",h:"Prüfungsbesprechung zum Selbstlernen",p:"Aufgabenkarten mit Musterlösungen, Erklärungen zu typischen Fehlern und einem Fortschrittsbalken.",src:L("bildungssprache.net","https://bildungssprache.net/vibe-coding-schule-studium/"),tags:["Zyklus 3"]},
- {t:"ueben",h:"Selbstkontrolle und Lernpfade",p:"Kleine Web-Apps für Selbstkontrolltests und digitale Lernpfade.",src:L("tibs.at: Vibe Coding verändert Schule","https://tibs.at/news/vibe-coding-veraendert-schule-und-unterricht"),tags:["alle Zyklen"]},
  {t:"alltag",h:"Gruppenzeit",p:"Teilt eine Gruppenarbeit in Phasen: Auftrag verstehen, Rollen verteilen, Ergebnis erstellen, prüfen, Präsentation vorbereiten. Die Klasse sieht Restzeit und aktuelle Phase am Beamer.",src:L("VisibleVibe-Methode","https://www.visiblevibe.ch/learn/visiblevibe-methode"),tags:["alle Zyklen"]},
- {t:"spiel",h:"Rätsel für kritisches Denken",p:"Kinder lösen Rätsel im Stil von «Black Stories», indem sie Fragen stellen und Schritt für Schritt eine Erklärung aufbauen.",src:L("imedias-Blog, 25.08.2026","https://www.fhnw.ch/plattformen/imedias/2026/08/25/community-aufbau-im-zentrum/"),tags:["Zyklus 2–3"]},
- {t:"spiel",h:"Escape-Spiel über KI",p:"Rätsel, in denen die Lernenden Fehler in KI-Texten finden müssen, um weiterzukommen.",src:L("IQES: Escape-Spiel zu ChatGPT","https://www.iqesonline.net/bildung-digital/ki-unterricht-lernen/unterrichtsbeispiele/escape-spiel/"),tags:["Zyklus 3"]},
- {t:"barriere",h:"Ein Knopf, eine Reaktion",p:"Ein grosser Knopf zeigt ein zufälliges Tierbild und liest den Namen vor. Dazu kleine Apps, die beim Einschätzen der eigenen Stimmung oder beim Einhalten von Pausen helfen.",src:L("lernsachen.blog: Vibe-Coding, kann ich das auch?","https://lernsachen.blog/2026/01/23/vibe-coding-was-ist-das-und-kann-ich-das-auch/"),tags:["Zyklus 1","Diklusion"]}
+ {t:"ueben spiel",h:"Fachwortschatz-Trainer und Geschichts-Adventure",p:"Fachbegriffe üben mit Karten und Wiederholung, oder historische Situationen in einem Entscheidungsspiel durchleben.",src:L("Pölert: Vibe Coding im Unterricht","https://unterrichten.digital/2026/07/13/ki-vibe-coding-schule-unterricht/"),tags:["Zyklus 3"]}
 ])}
 <div class="note"><p><strong>Daran sieht man gut:</strong> Die Ideen sind oft alt, Geschichtenwürfel gibt es seit Jahren. Neu ist, dass eine Lehrperson sie genau auf ihre Klasse zuschneiden kann: eigene Bilder, eigene Inhalte, eigene Regeln.</p></div>
 
@@ -768,7 +779,8 @@ ${MORE("Spiel mit Spassfaktor", `<p>Seit Herbst 2026 gelingen mit KI auch Spiele
 ${P("Spiel mit Spassfaktor", `Baue als einzelne HTML-Datei ohne externe Abhängigkeiten ein Spiel für [Stufe] zum Thema [Thema]. Spielidee: [kurz beschreiben]. Denk gründlich darüber nach, wie das Spiel Spass macht und gleichzeitig [Lernziel] übt. Keine Speicherung von Daten.`)}
 <p class="src">${L("Simon Willison: The October inflection point for vibe game development","https://simonwillison.net/2026/Oct/28/vibe-game-development/")}</p>`)}
 ${MORE("Escape Room", `<p>Mehrere Rätsel hintereinander, jedes ergibt einen Code für das nächste Schloss. Auch hybrid möglich: Die App ist das Zahlenschloss, die Hinweise liegen auf Papier im Schulzimmer versteckt.</p>
-${P("Escape Room als Bauplan", `Baue einen digitalen Escape Room als einzelne HTML-Datei ohne externe Abhängigkeiten für [Stufe] zum Thema [Thema]. Geschichte: [kurze Ausgangslage]. Es gibt [Anzahl] Rätsel nacheinander. Jedes Rätsel ergibt einen Code, der das nächste freischaltet. Rätsel: [Rätsel und Lösungen einfügen oder: Schlage passende Rätsel vor]. Mit Countdown von [Minuten] Minuten, Hinweis-Knopf pro Rätsel und Abschlussszene. Keine Speicherung von Daten.`)}`)}
+${P("Escape Room als Bauplan", `Baue einen digitalen Escape Room als einzelne HTML-Datei ohne externe Abhängigkeiten für [Stufe] zum Thema [Thema]. Geschichte: [kurze Ausgangslage]. Es gibt [Anzahl] Rätsel nacheinander. Jedes Rätsel ergibt einen Code, der das nächste freischaltet. Rätsel: [Rätsel und Lösungen einfügen oder: Schlage passende Rätsel vor]. Mit Countdown von [Minuten] Minuten, Hinweis-Knopf pro Rätsel und Abschlussszene. Keine Speicherung von Daten.`)}
+<p class="src">Praxisbeispiel: ${L("Barbara Geyer: Escape Rooms mit Studierenden","https://barbarageyer.substack.com/p/furchtdidaktik-und-ki")}</p>`)}
 ${MORE("Calliope mini", `<p>Die KI schreibt ein Programm in MakeCode-JavaScript, in MakeCode schaltet ihr auf Blöcke um und erklärt jeden Block. Oder ihr sagt zuerst voraus, was der Code macht, und prüft es im Simulator (PRIMM, mehr dazu in Etappe 4).</p>
 ${P("Calliope-Programm", `Schreibe ein Programm für den Calliope mini 3 in MakeCode-JavaScript: [Funktion, z.B. Lärmampel: leise grün, mittel gelb, laut rot]. Verwende nur Befehle, die es im MakeCode-Editor für den Calliope mini gibt, nicht die des micro:bit. Erkläre danach jede Zeile so, dass eine 5. Klasse sie versteht.`)}
 <p class="src">Editor: ${L("makecode.calliope.cc","https://makecode.calliope.cc/")} · Material: ${L("Calliope Schulmaterial","https://calliope.cc/schulen/schulmaterial")}. Tipp: KI-Modelle verwechseln gerne Calliope- und micro:bit-Befehle. Immer im Simulator testen.</p>`)}
@@ -823,6 +835,16 @@ ${MORE("Mögliche Fragen", `<ul><li>Wem gehört ein Tool, das mit einem privaten
 ${MORE("Mögliche Lösungsszenarien", `<ul><li>Tools, die mehrere Klassen nutzen, immer als HTML-Datei in einer Ablage der Schule oder auf GitHub sichern.</li><li>Pro Tool eine verantwortliche Person bestimmen und sie im Tool selbst nennen.</li><li>Wenn möglich mit Schulkonten statt privaten Konten bauen.</li></ul>`)}
 </div>
 
+${NOW}
+<div class="box"><h3>Lernapp-Wegweiser</h3><p>Martina Friker hat in der VisibleVibe-Community einen Wegweiser entwickelt: in acht Stationen von der Idee zur getesteten Lernapp, mit Ethik- und Datenschutz-Check, zum Abhaken und Ausfüllen.</p>
+<ul><li><strong>Im Plenum:</strong> An welcher Station hätte man euren Fall abfangen können?</li><li><strong>Für euer Schulhaus:</strong> Gebt den Wegweiser Lehrpersonen mit, die eine eigene App bauen wollen.</li></ul>
+<p class="src">${L("Lernapp-Wegweiser von Martina Friker","https://martinafriker.github.io/lernapp-wegweiser/")}</p></div>
+
+${READ}
+<div class="box"><h3>Aus der Praxis: Wann wird aus einem Tool eine Infrastruktur?</h3><p>Ein PICTS will für sein Schulhaus eine eigene Alternative zu Quizlet bauen, zuerst ausdrücklich «ohne Datenbank und ohne Abhängigkeiten». Drei Tage später hat das Tool eine Datenbank, eine Benutzerverwaltung mit Passwörtern, Rechte fürs Team und Importe. Eine sichere Anmeldung per Fingerabdruck lässt er bewusst weg, weil er nicht kontrollieren könnte, was das Sprachmodell dafür produziert.</p>
+<ul><li>Ab wann braucht es die Schulleitung?</li><li>Wer betreut das Tool, wenn der PICTS die Schule verlässt?</li><li>Was darf ein Sprachmodell bauen, das man selbst nicht prüfen kann?</li></ul>
+<p class="src">Aus einer Diskussion in der VisibleVibe-Community, November 2026</p></div>
+
 <div class="note" style="margin-top:28px"><p><strong>Merke:</strong> Dafür braucht ihr als PICTS keine Programmierkenntnisse, sondern <mark>klare Fragen</mark>: Wer hat geprüft? Wo liegen Daten? Wer ist verantwortlich? Wo ist das Tool gesichert?</p></div>
 `}]},
 
@@ -844,6 +866,7 @@ ${MORE("Mögliche Lösungsszenarien", `<ul><li>Tools, die mehrere Klassen nutzen
 <h2>Weiterlernen</h2>
 <div class="grid">
 <div class="card"><h3>VisibleVibe (PH FHNW)</h3><p>${L("Community für Lehrpersonen, PICTS und Schulleitungen","https://www.fhnw.ch/plattformen/imedias/visiblevibe/")}, die Vibe Coding mit pädagogischen Fragen verbinden. Dazu ${L("Lernbeiträge","https://www.visiblevibe.ch/learn")} zu Methode, Testen und Datenschutz.</p></div>
+<div class="card"><h3>PICTS-Arena</h3><p>Die ${L("Discord-Community für PICTS","https://www.fhnw.ch/plattformen/imedias/beratung-2/picts/")} von imedias: Fragen stellen, sich austauschen, eigene Projekte zeigen.</p></div>
 <div class="card"><h3>KI-Pass</h3><p>${L("Selbstlernkurs und Poster «Wer denkt hier?»","https://ki-pass.ch/")} von Michael Lutz, für Zyklus 2 und 3.</p></div>
 <div class="card"><h3>Hauke Pölert</h3><p>${L("Mit KI und Vibe Coding interaktive Lernmaterialien erstellen","https://unterrichten.digital/2026/07/13/ki-vibe-coding-schule-unterricht/")}. Praxisnah, mit Schritt-für-Schritt-Anleitung.</p></div>
 <div class="card"><h3>lernsachen.blog</h3><p>${L("Vibe-Coding: Was ist das und kann ich das auch?","https://lernsachen.blog/2026/01/23/vibe-coding-was-ist-das-und-kann-ich-das-auch/")} Mit Fokus auf Diklusion.</p></div>
@@ -864,6 +887,7 @@ ${MORE("Quellen", `
 <li>Willison, S. (2026): The October inflection point for vibe game development.</li>
 <li>imedias, PH FHNW (2026): VisibleVibe, visiblevibe.ch.</li>
 <li>Microsoft Research (2025): Real or Not Quiz. Pavão, R. (2025): We are not able to identify AI-generated images.</li>
+<li>Microsoft (2026): ${L("Copilot in Education","https://www.microsoft.com/de-ch/education/products/copilot-in-education")}.</li>
 <li>Angaben zu Werkzeugen und Kosten: Stand November 2026. Angebote ändern sich schnell.</li>
 </ul>
 `)}
