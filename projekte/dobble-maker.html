@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dobble Französisch – 5. Klasse (Querformat)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN-TOKENS (Ruhig, hoher Kontrast, kindgerecht, Querformat für Mac/Laptop)
+       ========================================================================== */
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-soft: #eef3f8;
+      --text: #16202a;
+      --muted: #4b5d70;
+      --border: #cfd9e3;
+      --accent: #1d5fd6;
+      --accent-soft: #e6effe;
+      --p1: #1d5fd6;
+      --p1-soft: #eaf1fe;
+      --p2: #b84a14;
+      --p2-soft: #fdf0e8;
+      --ok: #147a46;
+      --ok-soft: #e6f6ee;
+      --err: #b8232f;
+      --err-soft: #fdecee;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(22, 32, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.35;
+      overflow: hidden;
+    }
+
+    .app {
+      height: 100vh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      padding: 10px 16px 12px;
+      gap: 8px;
+    }
+
+    /* Kompakte Steuerleiste im Querformat */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      box-shadow: 0 2px 8px rgba(22, 32, 42, 0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfd5fc;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-size: 0.86rem;
+    }
+
+    .ctrl-group label {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+
+    select {
+      padding: 4px 8px;
+    }
+
+    button:hover, select:hover {
+      border-color: #9cb0c5;
+      background: #f9fbfe;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #174eb4;
+    }
+
+    button.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #b7d0fc;
+    }
+
+    /* Status- und Feedback-Leiste */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 14px;
+      min-height: 44px;
+    }
+
+    .feedback {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .feedback.ok {
+      color: var(--ok);
+    }
+
+    .feedback.err {
+      color: var(--err);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .stat-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 11px;
+      color: var(--text);
+    }
+
+    /* Spielfläche im Querformat */
+    .board {
+      min-height: 0;
+      display: grid;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .board.solo {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .board.duel {
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    .zone {
+      min-height: 0;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .zone.p1 {
+      border-color: #b7cffc;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .zone.p2 {
+      border-color: #f4cbb6;
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf7 100%);
+    }
+
+    .zone.flash-ok {
+      animation: pulseOk 0.45s ease;
+    }
+
+    .zone.flash-err {
+      animation: pulseErr 0.35s ease;
+    }
+
+    @keyframes pulseOk {
+      0% { box-shadow: 0 0 0 0 rgba(20, 122, 70, 0.45); }
+      100% { box-shadow: 0 8px 24px rgba(22, 32, 42, 0.08); }
+    }
+
+    @keyframes pulseErr {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .zone-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .player-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .lang-badge {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .lang-badge.fr {
+      background: #e6effe;
+      color: #154cc2;
+      border-color: #b9d1fc;
+    }
+
+    .lang-badge.de {
+      background: #fdf0e8;
+      color: #9e3d0d;
+      border-color: #f3c4ab;
+    }
+
+    .score-box {
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .zone.p1 .score-box {
+      background: var(--p1-soft);
+      color: var(--p1);
+      border-color: #c3d8fc;
+    }
+
+    .zone.p2 .score-box {
+      background: var(--p2-soft);
+      color: var(--p2);
+      border-color: #f4cbb6;
+    }
+
+    /* Runde Dobble-Karte (passt sich dynamisch an Fensterhöhe & -breite an) */
+    .card-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .dobble-card {
+      width: min(63vh, 38vw, 410px);
+      height: min(63vh, 38vw, 410px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 5px solid #2b3b4e;
+      box-shadow: inset 0 0 0 4px #f3f6fa, 0 10px 24px rgba(22, 32, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .zone.p1 .dobble-card {
+      border-color: #2663d8;
+    }
+
+    .zone.p2 .dobble-card {
+      border-color: #c75216;
+    }
+
+    .item-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #d5dfe9;
+      border-radius: 14px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      max-width: 132px;
+      min-width: 68px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(22, 32, 42, 0.08);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .item-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      border-color: var(--accent);
+      background: #f5f9ff;
+      z-index: 4;
+    }
+
+    .item-btn:active {
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+
+    .item-emoji {
+      font-size: clamp(1.3rem, 2.3vw, 1.95rem);
+      line-height: 1.05;
+    }
+
+    .item-img {
+      width: clamp(28px, 4vw, 44px);
+      height: clamp(28px, 4vw, 44px);
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .item-label {
+      font-size: clamp(0.76rem, 1.05vw, 0.95rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    .card-only-word .item-label {
+      font-size: clamp(0.84rem, 1.2vw, 1.06rem);
+      padding: 3px 2px;
+    }
+
+    .card-size-8 .item-btn {
+      padding: 4px 6px;
+      max-width: 112px;
+      min-width: 58px;
+    }
+
+    .card-size-8 .item-emoji {
+      font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+    }
+
+    .card-size-8 .item-label {
+      font-size: clamp(0.7rem, 0.92vw, 0.84rem);
+    }
+
+    /* Mittlere Stapel-Anzeige im Duell-Modus */
+    .duel-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .pile-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      min-width: 98px;
+    }
+
+    .pile-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .pile-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Modal für Wortschatz-Editor */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 32, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 23, 32, 0.25);
+      width: min(920px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hint-box {
+      background: var(--accent-soft);
+      border: 1px solid #bfd5fc;
+      color: #143d8f;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 230px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fbfdff;
+      resize: vertical;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .img-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+
+    .img-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px 3px 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .img-chip img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .modal-foot-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .inline-msg {
+      color: var(--err);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Kompakte Steuerleiste -->
+    <header class="topbar">
+      <div class="brand">
+        <span>Dobble Französisch</span>
+        <span class="brand-badge">5. Klasse</span>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-group">
+          <label for="playerMode">Spieler:</label>
+          <select id="playerMode">
+            <option value="duel" selected>Zu zweit (Duell)</option>
+            <option value="solo">Alleine</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="langMode">Sprache:</label>
+          <select id="langMode">
+            <option value="swap" selected>FR ↔ DE (wechselt)</option>
+            <option value="fr_de">Karte 1 FR / Karte 2 DE</option>
+            <option value="fr_only">Nur Französisch</option>
+            <option value="de_only">Nur Deutsch</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="displayMode">Darstellung:</label>
+          <select id="displayMode">
+            <option value="both" selected>Emoji + Wort</option>
+            <option value="emoji">Nur Emoji / Bild</option>
+            <option value="word">Nur Wort</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="vocabSet">Lernziel:</label>
+          <select id="vocabSet">
+            <option value="all" selected>Alle Begriffe (57)</option>
+            <option value="lz1">Lernziel 1 (Medien &amp; Hobbys)</option>
+            <option value="lz3">Lernziel 3 (Personen &amp; Zahlen)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="cardSize">Pro Karte:</label>
+          <select id="cardSize">
+            <option value="6" selected>6 Begriffe</option>
+            <option value="8">8 Begriffe</option>
+          </select>
+        </div>
+
+        <button id="btnNewRound" class="secondary" type="button">Neu mischen</button>
+        <button id="btnOpenEditor" class="primary" type="button">Wortschatz bearbeiten</button>
+      </div>
+    </header>
+
+    <!-- Status- und Feedback-Zeile -->
+    <section class="status-strip" aria-live="polite">
+      <div id="feedback" class="feedback">
+        <span>Klickt auf das gemeinsame Wort oder Bild, das auf beiden Karten vorkommt!</span>
+      </div>
+      <div class="stats">
+        <span id="roundStat" class="stat-pill">Runde: 1</span>
+        <span id="timerStat" class="stat-pill">Zeit: 00:00</span>
+      </div>
+    </section>
+
+    <!-- Haupt-Spielfläche im Querformat -->
+    <main id="board" class="board duel">
+      <!-- Spieler 1 / Linke Karte -->
+      <section id="zone1" class="zone p1">
+        <div class="zone-header">
+          <div class="player-title">
+            <span id="p1Label">Spieler 1</span>
+            <span id="p1LangBadge" class="lang-badge fr">Französisch</span>
+          </div>
+          <div id="p1Score" class="score-box">Punkte: 0</div>
+        </div>
+        <div class="card-stage">
+          <div id="card1" class="dobble-card"></div>
+        </div>
+      </section>
+
+      <!-- Mittlerer Stapel im Duell-Modus -->
+      <aside id="duelCenter" class="duel-center">
+        <div class="pile-box">
+          <div id="pileCount" class="pile-num">30</div>
+          <div class="pile-sub">Karten übrig</div>
+        </div>
+        <div class="pile-box">
+          <div id="swapIndicator" class="pile-num" style="font-size: 1rem;">FR / DE</div>
+          <div class="pile-sub">Sprachwechsel</div>
+        </div>
+      </aside>
+
+      <!-- Spieler 2 / Rechte Karte -->
+      <section id="zone2" class="zone p2">
+        <div class="zone-header">
+          <div class="player-title">
+            <span id="p2Label">Spieler 2</span>
+            <span id="p2LangBadge" class="lang-badge de">Deutsch</span>
+          </div>
+          <div id="p2Score" class="score-box">Punkte: 0</div>
+        </div>
+        <div class="card-stage">
+          <div id="card2" class="dobble-card"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Wortschatz-Editor -->
+  <div id="editorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="editorTitle">Wortschatz &amp; Bilder bearbeiten</h2>
+        <button id="btnCloseEditor" type="button">Schliessen</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-box">
+          <strong>Format:</strong> Pro Vokabel entweder <em>eine Zeile</em> (<code>Französisch | Deutsch | Emoji</code>) oder <em>zwei Zeilen</em> (Zeile 1 Französisch, Zeile 2 Deutsch). Für <strong>6 Begriffe/Karte</strong> werden mindestens <strong>31</strong>, für <strong>8 Begriffe/Karte</strong> mindestens <strong>57</strong> Begriffe benötigt. Bei zu wenigen Begriffen wird der Vorrat automatisch aufgefüllt.
+        </div>
+
+        <textarea id="vocabTextarea" spellcheck="false"></textarea>
+
+        <div class="upload-row">
+          <div>
+            <strong>Eigene Bilder hochladen:</strong>
+            <span style="color: var(--muted); font-size: 0.86rem;">(Dateiname = französisches oder deutsches Wort, z. B. <code>velo.png</code>)</span>
+          </div>
+          <input id="imageUpload" type="file" accept="image/*" multiple />
+        </div>
+        <div id="uploadedImagesList" class="img-chips"></div>
+        <div id="editorError" class="inline-msg" aria-live="polite"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnResetVocab" type="button">Standard-Wortschatz wiederherstellen</button>
+        <div class="modal-foot-right">
+          <button id="btnDownloadHtml" class="secondary" type="button">Als HTML-Datei speichern</button>
+          <button id="btnApplyVocab" class="primary" type="button">Übernehmen &amp; Spiel starten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script id="vocab-data-script">
+    const INITIAL_VOCAB = [
+      // Lernziel 1 (Freizeit, Medien, Hobbys)
+      { fr: "le loisir", frShort: "le loisir", de: "die Freizeitbeschäftigung", deShort: "Freizeitbeschäftigung", emoji: "🎲", group: "lz1" },
+      { fr: "un ordinateur", frShort: "un ordinateur", de: "ein Computer", deShort: "Computer", emoji: "💻", group: "lz1" },
+      { fr: "la télé", frShort: "la télé", de: "der Fernseher", deShort: "Fernseher", emoji: "📺", group: "lz1" },
+      { fr: "la console", frShort: "la console", de: "die Spielkonsole", deShort: "Spielkonsole", emoji: "🎮", group: "lz1" },
+      { fr: "lire", frShort: "lire", de: "lesen", deShort: "lesen", emoji: "📖", group: "lz1" },
+      { fr: "le foot, faire du foot", frShort: "le foot", de: "Fussball (Spiel), Fussball spielen", deShort: "Fussball", emoji: "⚽", group: "lz1" },
+      { fr: "le vélo", frShort: "le vélo", de: "das Velo, das Fahrrad", deShort: "Velo", emoji: "🚲", group: "lz1" },
+      { fr: "le ski", frShort: "le ski", de: "der Ski", deShort: "Ski", emoji: "⛷️", group: "lz1" },
+      { fr: "l’unihockey (m), faire de l’unihockey", frShort: "l’unihockey", de: "das Unihockey, Unihockey spielen", deShort: "Unihockey", emoji: "🏑", group: "lz1" },
+      { fr: "danser", frShort: "danser", de: "tanzen", deShort: "tanzen", emoji: "💃", group: "lz1" },
+      { fr: "nager", frShort: "nager", de: "schwimmen", deShort: "schwimmen", emoji: "🏊", group: "lz1" },
+      { fr: "la guitare, jouer de la guitare", frShort: "la guitare", de: "die Gitarre, Gitarre spielen", deShort: "Gitarre", emoji: "🎸", group: "lz1" },
+      { fr: "la flûte", frShort: "la flûte", de: "die Flöte", deShort: "Flöte", emoji: "🪈", group: "lz1" },
+      { fr: "le piano, jouer du piano", frShort: "le piano", de: "das Klavier, Klavier spielen", deShort: "Klavier", emoji: "🎹", group: "lz1" },
+      { fr: "jouer dehors", frShort: "jouer dehors", de: "draussen spielen", deShort: "draussen spielen", emoji: "🌳", group: "lz1" },
+      { fr: "un animal, les animaux (m pl)", frShort: "les animaux", de: "ein Tier, die Tiere", deShort: "Tiere", emoji: "🐾", group: "lz1" },
+      { fr: "le bricolage", frShort: "le bricolage", de: "das Basteln", deShort: "Basteln", emoji: "✂️", group: "lz1" },
+      { fr: "écouter de la musique", frShort: "la musique", de: "Musik hören", deShort: "Musik hören", emoji: "🎧", group: "lz1" },
+      { fr: "faire la cuisine", frShort: "la cuisine", de: "kochen", deShort: "kochen", emoji: "🍳", group: "lz1" },
+      { fr: "faire du shopping", frShort: "le shopping", de: "shoppen", deShort: "shoppen", emoji: "🛍️", group: "lz1" },
+      { fr: "rencontrer des amis / amies", frShort: "des amis", de: "Freunde / Freundinnen treffen", deShort: "Freunde treffen", emoji: "🧑‍🤝‍🧑", group: "lz1" },
+      { fr: "aimer, j’aime", frShort: "j’aime", de: "lieben, ich liebe", deShort: "ich liebe", emoji: "❤️", group: "lz1" },
+      { fr: "adorer, j’adore", frShort: "j’adore", de: "sehr gerne haben, ich habe sehr gerne", deShort: "sehr gerne", emoji: "🤩", group: "lz1" },
+      { fr: "ma passion, c’est…", frShort: "ma passion", de: "meine Leidenschaft ist …", deShort: "Leidenschaft", emoji: "🔥", group: "lz1" },
+      { fr: "mon hobby, c’est…", frShort: "mon hobby", de: "mein Hobby ist …", deShort: "mein Hobby", emoji: "🌟", group: "lz1" },
+      { fr: "je suis fan de…", frShort: "je suis fan", de: "ich bin Fan von …", deShort: "Fan von", emoji: "📣", group: "lz1" },
+      { fr: "les médias (m pl)", frShort: "les médias", de: "die Medien", deShort: "Medien", emoji: "📱", group: "lz1" },
+      { fr: "la BD (la bande dessinée)", frShort: "la BD", de: "der Comic", deShort: "Comic", emoji: "💬", group: "lz1" },
+      { fr: "l’équitation (f), faire de l’équitation", frShort: "l’équitation", de: "das Reiten, reiten", deShort: "Reiten", emoji: "🐴", group: "lz1" },
+      { fr: "les acrobaties (f pl), faire des acrobaties", frShort: "les acrobaties", de: "die Akrobatik, Akrobatik machen", deShort: "Akrobatik", emoji: "🤸", group: "lz1" },
+      { fr: "la grimpe", frShort: "la grimpe", de: "das Klettern", deShort: "Klettern", emoji: "🧗", group: "lz1" },
+      { fr: "le tennis de table", frShort: "tennis de table", de: "das Tischtennis", deShort: "Tischtennis", emoji: "🏓", group: "lz1" },
+      { fr: "le hockey sur glace", frShort: "hockey sur glace", de: "das Eishockey", deShort: "Eishockey", emoji: "🏒", group: "lz1" },
+      { fr: "la batterie", frShort: "la batterie", de: "das Schlagzeug", deShort: "Schlagzeug", emoji: "🥁", group: "lz1" },
+      { fr: "le violon", frShort: "le violon", de: "die Geige, die Violine", deShort: "Geige", emoji: "🎻", group: "lz1" },
+      { fr: "le cirque", frShort: "le cirque", de: "der Zirkus", deShort: "Zirkus", emoji: "🎪", group: "lz1" },
+      { fr: "la construction", frShort: "la construction", de: "der Modellbau", deShort: "Modellbau", emoji: "🧱", group: "lz1" },
+      { fr: "la pêche, pêcher", frShort: "la pêche", de: "das Fischen, fischen", deShort: "Fischen", emoji: "🎣", group: "lz1" },
+      { fr: "les échecs (m pl), jouer aux échecs", frShort: "les échecs", de: "das Schachspiel, Schach spielen", deShort: "Schach", emoji: "♟️", group: "lz1" },
+      { fr: "le théâtre, jouer du théâtre", frShort: "le théâtre", de: "das Theater, Theater spielen", deShort: "Theater", emoji: "🎭", group: "lz1" },
+      { fr: "être avec mes potes", frShort: "avec mes potes", de: "mit meinen Freunden sein", deShort: "mit Freunden", emoji: "😎", group: "lz1" },
+      { fr: "garder des enfants", frShort: "garder enfants", de: "Kinder hüten", deShort: "Kinder hüten", emoji: "🧸", group: "lz1" },
+      { fr: "j’aime beaucoup…", frShort: "j’aime beaucoup", de: "ich liebe sehr …", deShort: "ich liebe sehr", emoji: "💙", group: "lz1" },
+      { fr: "mon sport favori, c’est…", frShort: "sport favori", de: "mein Lieblingssport ist …", deShort: "Lieblingssport", emoji: "🏅", group: "lz1" },
+      { fr: "mes hobbies, ce sont…", frShort: "mes hobbies", de: "meine Hobbys sind …", deShort: "meine Hobbys", emoji: "🎨", group: "lz1" },
+      { fr: "détester, je déteste", frShort: "je déteste", de: "hassen, ich hasse", deShort: "ich hasse", emoji: "🙅", group: "lz1" },
+
+      // Lernziel 3 (Personen, Zahlen, Schule)
+      { fr: "le nombre", frShort: "le nombre", de: "die Zahl", deShort: "Zahl", emoji: "🔢", group: "lz3" },
+      { fr: "un / une élève", frShort: "un / une élève", de: "ein Schüler, eine Schülerin", deShort: "Schüler / Schülerin", emoji: "🎒", group: "lz3" },
+      { fr: "le garçon", frShort: "le garçon", de: "der Knabe", deShort: "Knabe", emoji: "👦", group: "lz3" },
+      { fr: "la fille", frShort: "la fille", de: "das Mädchen, die Tochter", deShort: "Mädchen", emoji: "👧", group: "lz3" },
+
+      // 7 Ergänzungen für exakte projektive Ebene 8x8 (57 Begriffe)
+      { fr: "le dessin", frShort: "le dessin", de: "das Zeichnen", deShort: "Zeichnen", emoji: "✏️", group: "lz1" },
+      { fr: "la chanson", frShort: "la chanson", de: "das Lied", deShort: "Lied", emoji: "🎵", group: "lz1" },
+      { fr: "le ballon", frShort: "le ballon", de: "der Ball", deShort: "Ball", emoji: "🏀", group: "lz1" },
+      { fr: "la course", frShort: "la course", de: "das Rennen", deShort: "Rennen", emoji: "🏃", group: "lz1" },
+      { fr: "le livre", frShort: "le livre", de: "das Buch", deShort: "Buch", emoji: "📚", group: "lz1" },
+      { fr: "l’ami", frShort: "l’ami", de: "der Freund", deShort: "Freund", emoji: "🤝", group: "lz3" },
+      { fr: "la classe", frShort: "la classe", de: "die Klasse", deShort: "Klasse", emoji: "🏫", group: "lz3" }
+    ];
+  </script>
+
+  <script>
+    const state = {
+      vocab: INITIAL_VOCAB.map((v, idx) => ({ ...v, id: idx })),
+      customImages: {}, // key lowercase -> dataURL
+      playerMode: "duel", // "duel" | "solo"
+      langMode: "swap",   // "swap" | "fr_de" | "fr_only" | "de_only"
+      displayMode: "both",// "both" | "emoji" | "word"
+      vocabSet: "all",    // "all" | "lz1" | "lz3"
+      cardSize: 6,        // 6 -> order 5 (31 cards), 8 -> order 7 (57 cards)
+      deck: [],
+      card1: [],
+      card2: [],
+      round: 1,
+      swapTurn: false,    // wechselt nach jedem gefundenen Paar
+      p1Score: 0,
+      p2Score: 0,
+      elapsedSeconds: 0,
+      timerId: null
+    };
+
+    const el = {
+      playerMode: document.getElementById("playerMode"),
+      langMode: document.getElementById("langMode"),
+      displayMode: document.getElementById("displayMode"),
+      vocabSet: document.getElementById("vocabSet"),
+      cardSize: document.getElementById("cardSize"),
+      btnNewRound: document.getElementById("btnNewRound"),
+      btnOpenEditor: document.getElementById("btnOpenEditor"),
+      btnCloseEditor: document.getElementById("btnCloseEditor"),
+      btnResetVocab: document.getElementById("btnResetVocab"),
+      btnApplyVocab: document.getElementById("btnApplyVocab"),
+      btnDownloadHtml: document.getElementById("btnDownloadHtml"),
+      editorModal: document.getElementById("editorModal"),
+      vocabTextarea: document.getElementById("vocabTextarea"),
+      imageUpload: document.getElementById("imageUpload"),
+      uploadedImagesList: document.getElementById("uploadedImagesList"),
+      editorError: document.getElementById("editorError"),
+      board: document.getElementById("board"),
+      zone1: document.getElementById("zone1"),
+      zone2: document.getElementById("zone2"),
+      duelCenter: document.getElementById("duelCenter"),
+      card1: document.getElementById("card1"),
+      card2: document.getElementById("card2"),
+      p1Label: document.getElementById("p1Label"),
+      p2Label: document.getElementById("p2Label"),
+      p1LangBadge: document.getElementById("p1LangBadge"),
+      p2LangBadge: document.getElementById("p2LangBadge"),
+      p1Score: document.getElementById("p1Score"),
+      p2Score: document.getElementById("p2Score"),
+      pileCount: document.getElementById("pileCount"),
+      swapIndicator: document.getElementById("swapIndicator"),
+      feedback: document.getElementById("feedback"),
+      roundStat: document.getElementById("roundStat"),
+      timerStat: document.getElementById("timerStat")
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /**
+     * Endliche projektive Ebene PG(2, q) für Primzahl q (q=5 -> 6 Begriffe/Karte, 31 Karten; q=7 -> 8 Begriffe/Karte, 57 Karten).
+     * Jedes beliebige Kartenpaar teilt exakt ein gemeinsames Symbol.
+     */
+    function generateProjectivePlane(q, symbolIds) {
+      const totalNeeded = q * q + q + 1;
+      const pool = symbolIds.slice(0, totalNeeded);
+      const cards = [];
+
+      const c0 = [];
+      for (let i = 0; i <= q; i++) {
+        c0.push(pool[i]);
+      }
+      cards.push(c0);
+
+      for (let m = 0; m < q; m++) {
+        const c = [pool[m]];
+        for (let b = 0; b < q; b++) {
+          const idx = q + 1 + m * q + b;
+          c.push(pool[idx]);
+        }
+        cards.push(c);
+      }
+
+      for (let x = 0; x < q; x++) {
+        for (let y = 0; y < q; y++) {
+          const c = [pool[q]];
+          for (let m = 0; m < q; m++) {
+            const b = ((y - m * x) % q + q) % q;
+            const idx = q + 1 + m * q + b;
+            c.push(pool[idx]);
+          }
+          cards.push(c);
+        }
+      }
+
+      return shuffle(cards.map(card => shuffle(card)));
+    }
+
+    function getActivePool() {
+      const q = state.cardSize === 8 ? 7 : 5;
+      const needed = q * q + q + 1; // 31 oder 57
+
+      let filtered = state.vocab.filter(item => {
+        if (state.vocabSet === "lz1") return item.group === "lz1";
+        if (state.vocabSet === "lz3") return item.group === "lz3";
+        return true;
+      });
+
+      if (filtered.length < needed) {
+        const extras = state.vocab.filter(item => !filtered.some(f => f.id === item.id));
+        filtered = filtered.concat(extras);
+      }
+
+      const shuffled = shuffle(filtered);
+      while (shuffled.length < needed) {
+        shuffled.push(filtered[shuffled.length % filtered.length]);
+      }
+      return shuffled.slice(0, needed);
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        state.elapsedSeconds += 1;
+        const mins = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, "0");
+        const secs = String(state.elapsedSeconds % 60).padStart(2, "0");
+        el.timerStat.textContent = `Zeit: ${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function initDeck() {
+      const q = state.cardSize === 8 ? 7 : 5;
+      const pool = getActivePool();
+      const byId = new Map(pool.map(item => [item.id, item]));
+      const rawCards = generateProjectivePlane(q, pool.map(item => item.id));
+      state.deck = rawCards.map(idList => idList.map(id => byId.get(id)));
+      state.round = 1;
+      state.swapTurn = false;
+      drawPair();
+    }
+
+    function drawPair() {
+      if (state.deck.length < 2) {
+        const q = state.cardSize === 8 ? 7 : 5;
+        const pool = getActivePool();
+        const byId = new Map(pool.map(item => [item.id, item]));
+        state.deck = generateProjectivePlane(q, pool.map(item => item.id)).map(idList => idList.map(id => byId.get(id)));
+      }
+      state.card1 = state.deck.pop();
+      state.card2 = state.deck.pop();
+      renderBoard();
+    }
+
+    function getSideLanguage(side) {
+      if (state.langMode === "fr_only") return "fr";
+      if (state.langMode === "de_only") return "de";
+      if (state.langMode === "fr_de") {
+        return side === 1 ? "fr" : "de";
+      }
+      // "swap": wechselt nach jedem Treffer zwischen Spieler 1 und Spieler 2
+      if (!state.swapTurn) {
+        return side === 1 ? "fr" : "de";
+      } else {
+        return side === 1 ? "de" : "fr";
+      }
+    }
+
+    function findCustomImage(item) {
+      const candidates = [
+        item.frShort, item.fr, item.deShort, item.de
+      ].map(s => (s || "").toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüç0-9]+/g, ""));
+      for (const key of Object.keys(state.customImages)) {
+        const cleanKey = key.replace(/[^a-z0-9]+/g, "");
+        if (candidates.some(c => c && (c.includes(cleanKey) || cleanKey.includes(c)))) {
+          return state.customImages[key];
+        }
+      }
+      return null;
+    }
+
+    function getItemText(item, lang) {
+      if (lang === "fr") return item.frShort || item.fr;
+      return item.deShort || item.de;
+    }
+
+    function getCirclePositions(count) {
+      if (count === 6) {
+        return [
+          { x: 50, y: 19 },
+          { x: 77, y: 34 },
+          { x: 77, y: 66 },
+          { x: 50, y: 81 },
+          { x: 23, y: 66 },
+          { x: 23, y: 34 }
+        ];
+      }
+      return [
+        { x: 50, y: 16 },
+        { x: 84, y: 50 },
+        { x: 50, y: 84 },
+        { x: 16, y: 50 },
+        { x: 31, y: 31 },
+        { x: 69, y: 31 },
+        { x: 69, y: 69 },
+        { x: 31, y: 69 }
+      ];
+    }
+
+    function renderCard(container, items, lang, side) {
+      container.innerHTML = "";
+      container.classList.toggle("card-only-word", state.displayMode === "word");
+      container.classList.toggle("card-size-8", items.length === 8);
+      const positions = getCirclePositions(items.length);
+
+      items.forEach((item, idx) => {
+        const pos = positions[idx] || { x: 50, y: 50 };
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item-btn";
+        btn.style.left = `${pos.x}%`;
+        btn.style.top = `${pos.y}%`;
+
+        const customImg = findCustomImage(item);
+        const showVisual = state.displayMode === "both" || state.displayMode === "emoji";
+        const showWord = state.displayMode === "both" || state.displayMode === "word";
+
+        if (showVisual) {
+          if (customImg) {
+            const img = document.createElement("img");
+            img.src = customImg;
+            img.alt = "";
+            img.className = "item-img";
+            btn.appendChild(img);
+          } else {
+            const spanEmoji = document.createElement("span");
+            spanEmoji.className = "item-emoji";
+            spanEmoji.textContent = item.emoji || "⭐";
+            btn.appendChild(spanEmoji);
+          }
+        }
+
+        if (showWord) {
+          const spanLabel = document.createElement("span");
+          spanLabel.className = "item-label";
+          spanLabel.textContent = getItemText(item, lang);
+          btn.appendChild(spanLabel);
+        }
+
+        btn.addEventListener("click", () => handlePick(item, side));
+        container.appendChild(btn);
+      });
+    }
+
+    function updateBadge(badgeEl, lang) {
+      badgeEl.classList.remove("fr", "de");
+      if (lang === "fr") {
+        badgeEl.textContent = "Französisch";
+        badgeEl.classList.add("fr");
+      } else {
+        badgeEl.textContent = "Deutsch";
+        badgeEl.classList.add("de");
+      }
+    }
+
+    function renderBoard() {
+      const isDuel = state.playerMode === "duel";
+      el.board.classList.toggle("solo", !isDuel);
+      el.board.classList.toggle("duel", isDuel);
+      el.duelCenter.style.display = isDuel ? "flex" : "none";
+
+      if (isDuel) {
+        el.p1Label.textContent = "Spieler 1";
+        el.p2Label.textContent = "Spieler 2";
+        el.p2Score.style.display = "inline-block";
+      } else {
+        el.p1Label.textContent = "Karte links";
+        el.p2Label.textContent = "Karte rechts";
+        el.p2Score.style.display = "none";
+      }
+
+      const lang1 = getSideLanguage(1);
+      const lang2 = getSideLanguage(2);
+      updateBadge(el.p1LangBadge, lang1);
+      updateBadge(el.p2LangBadge, lang2);
+
+      el.p1Score.textContent = `Punkte: ${state.p1Score}`;
+      el.p2Score.textContent = `Punkte: ${state.p2Score}`;
+      el.roundStat.textContent = `Runde: ${state.round}`;
+      el.pileCount.textContent = String(state.deck.length);
+
+      if (state.langMode === "swap") {
+        el.swapIndicator.textContent = `${lang1.toUpperCase()} / ${lang2.toUpperCase()}`;
+      } else if (state.langMode === "fr_de") {
+        el.swapIndicator.textContent = "FR / DE";
+      } else if (state.langMode === "fr_only") {
+        el.swapIndicator.textContent = "NUR FR";
+      } else {
+        el.swapIndicator.textContent = "NUR DE";
+      }
+
+      renderCard(el.card1, state.card1, lang1, 1);
+      renderCard(el.card2, state.card2, lang2, 2);
+    }
+
+    function setFeedback(msg, type = "") {
+      el.feedback.className = "feedback" + (type ? ` ${type}` : "");
+      el.feedback.innerHTML = `<span>${msg}</span>`;
+    }
+
+    function handlePick(pickedItem, side) {
+      const isMatch =
+        state.card1.some(i => i.id === pickedItem.id) &&
+        state.card2.some(i => i.id === pickedItem.id);
+
+      const zoneEl = side === 1 ? el.zone1 : el.zone2;
+
+      if (isMatch) {
+        if (state.playerMode === "duel") {
+          if (side === 1) state.p1Score += 1;
+          else state.p2Score += 1;
+        } else {
+          state.p1Score += 1;
+        }
+
+        zoneEl.classList.remove("flash-ok");
+        void zoneEl.offsetWidth;
+        zoneEl.classList.add("flash-ok");
+
+        const actor = state.playerMode === "duel" ? `Spieler ${side}` : "Super";
+        setFeedback(
+          `Richtig (${actor}): ${pickedItem.emoji} <strong>${pickedItem.fr}</strong> = <strong>${pickedItem.de}</strong>`,
+          "ok"
+        );
+
+        state.round += 1;
+        if (state.langMode === "swap") {
+          state.swapTurn = !state.swapTurn;
+        }
+        drawPair();
+      } else {
+        if (state.playerMode === "duel") {
+          if (side === 1 && state.p1Score > 0) state.p1Score -= 1;
+          if (side === 2 && state.p2Score > 0) state.p2Score -= 1;
+        }
+
+        zoneEl.classList.remove("flash-err");
+        void zoneEl.offsetWidth;
+        zoneEl.classList.add("flash-err");
+
+        const lang = getSideLanguage(side);
+        const label = getItemText(pickedItem, lang);
+        setFeedback(`«${label}» kommt nicht auf beiden Karten vor – weiter suchen!`, "err");
+      }
+    }
+
+    // Wortschatz-Editor Funktionen
+    function serializeVocabToText(list) {
+      return list
+        .map(v => `${v.fr} | ${v.de} | ${v.emoji || "⭐"}`)
+        .join("\n");
+    }
+
+    function guessEmoji(fr, de) {
+      const txt = `${fr} ${de}`.toLowerCase();
+      const map = [
+        ["foot", "⚽"], ["vélo", "🚲"], ["velo", "🚲"], ["ski", "⛷️"],
+        ["unihockey", "🏑"], ["danser", "💃"], ["tanzen", "💃"],
+        ["nager", "🏊"], ["schwimmen", "🏊"], ["guitare", "🎸"],
+        ["flûte", "🪈"], ["piano", "🎹"], ["ordinateur", "💻"],
+        ["télé", "📺"], ["fernseher", "📺"], ["console", "🎮"],
+        ["lire", "📖"], ["lesen", "📖"], ["animal", "🐾"], ["tier", "🐾"],
+        ["bricolage", "✂️"], ["basteln", "✂️"], ["musique", "🎧"],
+        ["cuisine", "🍳"], ["kochen", "🍳"], ["shopping", "🛍️"],
+        ["amis", "🧑‍🤝‍🧑"], ["freunde", "🧑‍🤝‍🧑"], ["aime", "❤️"],
+        ["adore", "🤩"], ["déteste", "🙅"], ["bd", "💬"], ["comic", "💬"],
+        ["équitation", "🐴"], ["reiten", "🐴"], ["acrobaties", "🤸"],
+        ["grimpe", "🧗"], ["klettern", "🧗"], ["tennis", "🏓"],
+        ["hockey", "🏒"], ["batterie", "🥁"], ["violon", "🎻"],
+        ["cirque", "🎪"], ["construction", "🧱"], ["pêche", "🎣"],
+        ["échecs", "♟️"], ["schach", "♟️"], ["théâtre", "🎭"],
+        ["nombre", "🔢"], ["zahl", "🔢"], ["élève", "🎒"],
+        ["garçon", "👦"], ["fille", "👧"], ["mädchen", "👧"]
+      ];
+      for (const [k, em] of map) {
+        if (txt.includes(k)) return em;
+      }
+      return "⭐";
+    }
+
+    function parseVocabText(rawText) {
+      const rawLines = rawText
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l.length > 0 && !/^vocabulaire /i.test(l) && !/^lernziel\s*\d+/i.test(l));
+
+      const parsed = [];
+      let i = 0;
+      while (i < rawLines.length) {
+        const line = rawLines[i];
+        if (line.includes("|") || line.includes(";")) {
+          const parts = line.split(/[|;]/).map(s => s.trim());
+          const fr = parts[0] || "";
+          const de = parts[1] || parts[0] || "";
+          const emoji = parts[2] || guessEmoji(fr, de);
+          if (fr) {
+            parsed.push({
+              id: parsed.length,
+              fr,
+              frShort: fr.split(",")[0].trim(),
+              de,
+              deShort: de.split(",")[0].trim(),
+              emoji,
+              group: "lz1"
+            });
+          }
+          i += 1;
+        } else if (i + 1 < rawLines.length) {
+          const fr = rawLines[i];
+          const de = rawLines[i + 1];
+          parsed.push({
+            id: parsed.length,
+            fr,
+            frShort: fr.split(",")[0].trim(),
+            de,
+            deShort: de.split(",")[0].trim(),
+            emoji: guessEmoji(fr, de),
+            group: "lz1"
+          });
+          i += 2;
+        } else {
+          const fr = rawLines[i];
+          parsed.push({
+            id: parsed.length,
+            fr,
+            frShort: fr.split(",")[0].trim(),
+            de: fr,
+            deShort: fr.split(",")[0].trim(),
+            emoji: guessEmoji(fr, fr),
+            group: "lz1"
+          });
+          i += 1;
+        }
+      }
+      return parsed;
+    }
+
+    function renderUploadedImages() {
+      el.uploadedImagesList.innerHTML = "";
+      Object.entries(state.customImages).forEach(([key, dataUrl]) => {
+        const chip = document.createElement("span");
+        chip.className = "img-chip";
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.alt = key;
+        const txt = document.createElement("span");
+        txt.textContent = key;
+        chip.appendChild(img);
+        chip.appendChild(txt);
+        el.uploadedImagesList.appendChild(chip);
+      });
+    }
+
+    function openEditor() {
+      el.editorError.textContent = "";
+      el.vocabTextarea.value = serializeVocabToText(state.vocab);
+      renderUploadedImages();
+      el.editorModal.classList.add("open");
+    }
+
+    function closeEditor() {
+      el.editorModal.classList.remove("open");
+    }
+
+    // Event-Listener
+    el.playerMode.addEventListener("change", () => {
+      state.playerMode = el.playerMode.value;
+      renderBoard();
+    });
+
+    el.langMode.addEventListener("change", () => {
+      state.langMode = el.langMode.value;
+      state.swapTurn = false;
+      renderBoard();
+    });
+
+    el.displayMode.addEventListener("change", () => {
+      state.displayMode = el.displayMode.value;
+      renderBoard();
+    });
+
+    el.vocabSet.addEventListener("change", () => {
+      state.vocabSet = el.vocabSet.value;
+      initDeck();
+    });
+
+    el.cardSize.addEventListener("change", () => {
+      state.cardSize = Number(el.cardSize.value);
+      initDeck();
+    });
+
+    el.btnNewRound.addEventListener("click", () => {
+      state.p1Score = 0;
+      state.p2Score = 0;
+      state.elapsedSeconds = 0;
+      el.timerStat.textContent = "Zeit: 00:00";
+      initDeck();
+      setFeedback("Neue Karten gemischt und Punkte zurückgesetzt.");
+    });
+
+    el.btnOpenEditor.addEventListener("click", openEditor);
+    el.btnCloseEditor.addEventListener("click", closeEditor);
+
+    el.btnResetVocab.addEventListener("click", () => {
+      el.editorError.textContent = "";
+      state.vocab = INITIAL_VOCAB.map((v, idx) => ({ ...v, id: idx }));
+      state.customImages = {};
+      el.vocabTextarea.value = serializeVocabToText(state.vocab);
+      renderUploadedImages();
+      initDeck();
+      setFeedback("Standard-Wortschatz der 5. Klasse wiederhergestellt.");
+    });
+
+    el.btnApplyVocab.addEventListener("click", () => {
+      const parsed = parseVocabText(el.vocabTextarea.value);
+      if (parsed.length < 7) {
+        el.editorError.textContent = "Bitte mindestens 7 Begriffe eingeben.";
+        return;
+      }
+      el.editorError.textContent = "";
+      state.vocab = parsed;
+      closeEditor();
+      initDeck();
+      setFeedback(`Wortschatz übernommen (${parsed.length} Begriffe).`);
+    });
+
+    el.imageUpload.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const baseName = file.name.replace(/\.[^.]+$/, "").toLowerCase().trim();
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.customImages[baseName] = reader.result;
+          renderUploadedImages();
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    el.btnDownloadHtml.addEventListener("click", () => {
+      const parsed = parseVocabText(el.vocabTextarea.value);
+      if (parsed.length >= 7) {
+        state.vocab = parsed;
+      }
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+      const dataScript = docClone.querySelector("#vocab-data-script");
+      if (dataScript) {
+        dataScript.textContent = `\n    const INITIAL_VOCAB = ${JSON.stringify(state.vocab, null, 2)};\n  `;
+      }
+      const docHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dobble_franzoesisch_querformat.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Spiel initialisieren
+    initDeck();
+    startTimer();
+  </script>
+</body>
+</html>

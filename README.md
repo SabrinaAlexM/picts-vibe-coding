@@ -67,15 +67,14 @@ Im Seiteneditor **«Externen Inhalt einfügen»** wählen und folgendes Snippet 
 
 ## Inhalte anpassen
 
-Alle Inhalte stehen in `index.html` im Abschnitt `INHALT`, im Array `STAGES`. Jede Etappe hat eine Liste von Seiten (`pages`), jede Seite hat eine `id`, einen `title`, optional eine Unterkapitelnummer (`sub`) und ihren Inhalt als HTML (`html`).
+Am einfachsten mit dem Editor: `editor.html` im Browser öffnen, zum Beispiel unter `…vercel.app/editor.html`. Der Editor lädt `index.html`, zeigt jede Seite so, wie sie im Modul aussieht, und lässt alles direkt bearbeiten: Texte, Etappen, Seiten, Reihenfolge und Bausteine (Box, Hinweis, Prompt, Aufklappen, Karten, Ideenbörse-Karten mit Filter, Markierungen «Heute im Kurs» und «Zum Nachlesen» usw.).
 
-Wiederverwendbare Bausteine:
+Speichern geht auf zwei Arten:
 
-- `P("Titel", "Text")` erzeugt eine Prompt-Box mit Kopieren-Knopf.
-- `MORE("Titel", "HTML")` erzeugt einen aufklappbaren Bereich.
-- `INFO("Titel", "HTML")` erzeugt einen Kasten «Kennt ihr aus dem Informatikunterricht».
-- `CHECKS([...])` erzeugt eine Checkliste zum Abhaken.
-- `L("Text", "URL")` erzeugt einen Link, der in einem neuen Tab öffnet.
+- **Als Datei:** neue `index.html` herunterladen und auf GitHub hochladen.
+- **Direkt veröffentlichen:** mit einem GitHub-Zugangsschlüssel (Fine-grained Token, nur für dieses Repository, Berechtigung «Contents: Read and write»). Der Schlüssel bleibt im Browser.
+
+Technisch stehen alle Inhalte in `index.html` im Block `<script type="application/json" id="modul-inhalt">`. Der Programmcode darunter liest diesen Block und baut daraus die Seiten.
 
 Farben und Schriften stehen ganz oben im `<style>`-Bereich unter `:root`.
 

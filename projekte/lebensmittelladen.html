@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping – Englisch Unit 3</title>
+<style>
+:root{
+  --ink:#1d2340; --blau:#1e6fd9; --gruen:#1a9e55; --rot:#e23d3d;
+  --gelb:#ffcc29; --orange:#ff8a1f; --lila:#7b4dd6; --hell:#fff7e6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--hell);
+  background-image:radial-gradient(circle at 30px 30px,#ffe7b8 7px,transparent 8px);
+  background-size:60px 60px;
+  touch-action:manipulation; -webkit-user-select:none; user-select:none;
+}
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--blau);color:#fff;flex-wrap:wrap;border-bottom:4px solid var(--ink)}
+.topbar h1{font-size:24px;margin:0;flex:1;min-width:200px}
+.btn{
+  font:inherit;font-weight:800;font-size:18px;border:3px solid var(--ink);border-radius:14px;
+  padding:9px 16px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);
+  min-height:48px;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.gruen{background:var(--gruen);color:#fff}
+.btn.gelb{background:var(--gelb)}
+.btn.rot{background:var(--rot);color:#fff}
+.btn.klein{font-size:15px;padding:6px 10px;min-height:40px}
+.btn.rund{width:64px;height:64px;border-radius:50%;font-size:34px;padding:0;line-height:1}
+
+.layout{display:grid;grid-template-columns:1fr 300px;gap:14px;padding:12px;align-items:start}
+@media (max-width:999px){.layout{grid-template-columns:1fr}}
+#stagewrap{position:relative;min-width:0}
+#sizer{position:relative;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 0 0 4px var(--ink),0 8px 0 4px var(--ink)}
+#stage{
+  position:absolute;left:0;top:0;width:1000px;height:650px;transform-origin:0 0;cursor:pointer;
+  background-color:#eef7ff;
+  background-image:linear-gradient(#dcecfa 2px,transparent 2px),linear-gradient(90deg,#dcecfa 2px,transparent 2px);
+  background-size:50px 50px;
+}
+#stage > div{position:absolute}
+.wand{background:var(--orange)}
+.wand.oben{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px;letter-spacing:6px;text-shadow:0 3px 0 var(--ink)}
+.wand.unten{background:var(--orange)}
+.tuer{background:#137a40;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;letter-spacing:1px;z-index:2}
+.tuer.offen{background:#3ddc6f;color:var(--ink);animation:puls 1s infinite alternate}
+@keyframes puls{from{box-shadow:0 0 0 0 rgba(61,220,111,.9)}to{box-shadow:0 0 0 14px rgba(61,220,111,0)}}
+.regal{border:4px solid var(--ink);border-radius:8px}
+.regal.kuehl{background:#bfe6ff;background-image:repeating-linear-gradient(90deg,transparent 0 46px,#8cc8f0 46px 50px)}
+.regal.holz{background:#ffd08a;background-image:repeating-linear-gradient(90deg,transparent 0 46px,#e8a94f 46px 50px)}
+.fach{display:flex;align-items:center;justify-content:center;font-size:36px;z-index:2;pointer-events:none}
+.bild{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.bild svg{width:1.1em;height:1.1em}
+.theke{background:var(--rot);border:4px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;letter-spacing:3px;z-index:2}
+.theke svg{width:40px;height:40px}
+.theke.schild{font-size:19px;letter-spacing:1px}
+.tuer span{font-size:22px;letter-spacing:3px}
+.kassiererin{z-index:3;display:flex;align-items:center;justify-content:center}
+.kassiererin svg{width:62px;height:62px;margin-top:-14px}
+.spieler{width:50px;height:50px;z-index:5;pointer-events:none;will-change:transform}
+.spieler svg{width:56px;height:56px;margin:-8px 0 0 -3px;transition:transform .15s}
+.marker{width:50px;height:50px;border:4px dashed var(--lila);border-radius:50%;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s}
+.marker.an{opacity:1}
+
+#toast{
+  position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:20;
+  background:var(--ink);color:#fff;font-weight:700;font-size:19px;padding:10px 18px;border-radius:14px;
+  max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s
+}
+#toast.an{opacity:1}
+
+.panel{display:flex;flex-direction:column;gap:14px}
+@media (max-width:999px){.panel{flex-direction:row;flex-wrap:wrap}.panel .karte{flex:1 1 280px}}
+.karte{background:#fff;border:4px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 6px 0 var(--ink)}
+.karte h2{margin:0 0 8px;font-size:21px}
+.zettel{
+  background:#fffdf2;
+  background-image:repeating-linear-gradient(transparent 0 43px,#b9d4f0 43px 45px);
+  background-position:0 44px;
+}
+.zettel ul{list-style:none;margin:0;padding:0}
+.zettel li{display:flex;align-items:center;gap:8px;min-height:45px}
+.zettel .zeile{flex:1;font-family:"Comic Sans MS","Chalkboard SE","Segoe Print",sans-serif;font-size:24px;font-weight:700;cursor:pointer}
+.zettel li.erledigt .zeile{text-decoration:line-through;text-decoration-thickness:3px;color:#6b7390}
+.haken{width:38px;height:38px;border:3px solid var(--ink);border-radius:9px;background:#fff;font-size:22px;font-weight:900;cursor:pointer;color:var(--gruen);padding:0;flex:none}
+.laut{width:42px;height:42px;border:3px solid var(--ink);border-radius:50%;background:var(--gelb);font-size:20px;cursor:pointer;padding:0;flex:none}
+.hinweis-klein{font-size:14px;color:#4a5170;margin:8px 0 0}
+.korb-leer{color:#4a5170;font-size:17px}
+.korb-liste{display:flex;flex-direction:column;gap:6px}
+.korb-eintrag{display:flex;align-items:center;gap:10px;background:#fff4cc;border:3px solid var(--ink);border-radius:12px;padding:4px 8px}
+.korb-eintrag .bild{font-size:34px;cursor:pointer}
+.korb-eintrag .txt{flex:1;font-size:19px;font-weight:700}
+.korb-eintrag .mal{font-size:22px;font-weight:900}
+
+#overlay{position:fixed;inset:0;background:rgba(29,35,64,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#overlay.an{display:flex}
+#modal{background:#fff;border:5px solid var(--ink);border-radius:22px;box-shadow:0 10px 0 var(--ink);padding:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+#modal h2{margin:0 0 12px;font-size:28px}
+#modal p{font-size:19px;line-height:1.45}
+#modal ol{text-align:left;font-size:19px;line-height:1.5;padding-left:26px}
+.fuss{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.artikel-bild{font-size:110px;margin:6px 0}
+.artikel-wort{font-size:40px;font-weight:900;margin-bottom:10px}
+.zaehler{display:flex;align-items:center;justify-content:center;gap:20px;margin:16px 0 4px}
+.anzahl{display:flex;flex-direction:column;align-items:center;min-width:90px}
+.anzahl small{font-size:16px;font-weight:700}
+.anzahl b{font-size:46px;line-height:1}
+.info{font-weight:700}
+.kasse-dialog{display:flex;align-items:flex-start;gap:14px;text-align:left}
+.kasse-dialog .frau svg{width:110px;height:110px}
+.sprechblase{position:relative;flex:1;background:#fff4cc;border:4px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:19px;line-height:1.45}
+.sprechblase ul{margin:8px 0 0;padding-left:22px}
+.sprechblase .en{font-weight:900;color:var(--blau)}
+.gross-emoji{font-size:80px}
+
+.einst{text-align:left}
+.einst label{display:block;font-weight:700;font-size:17px;margin:12px 0 4px}
+.einst select{font:inherit;font-size:17px;padding:4px 8px;border:3px solid var(--ink);border-radius:10px;margin-left:6px}
+.einst input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.einst textarea{width:100%;font-family:Consolas,"Courier New",monospace;font-size:16px;border:3px solid var(--ink);border-radius:10px;padding:8px;-webkit-user-select:text;user-select:text}
+.einst .hilfe{font-size:14px !important;color:#4a5170;margin:4px 0}
+.einst code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+.fehler{color:var(--rot);font-weight:700;font-size:16px;white-space:pre-line}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🛒 Shopping! – Englisch Unit 3</h1>
+  <button class="btn klein gelb" id="btnHilfe">❓ Anleitung</button>
+  <button class="btn klein" id="btnNeu">🔄 Neues Spiel</button>
+  <button class="btn klein" id="btnEinst" title="Einstellungen für Lehrpersonen">⚙️ Lehrperson</button>
+</div>
+
+<div class="layout">
+  <div id="stagewrap">
+    <div id="sizer"><div id="stage"></div></div>
+    <div id="toast"></div>
+  </div>
+  <div class="panel">
+    <div class="karte zettel">
+      <h2>📝 Einkaufszettel</h2>
+      <ul id="zettelListe"></ul>
+      <p class="hinweis-klein">Tipp: Mit ☐ kannst du selbst abhaken.</p>
+    </div>
+    <div class="karte">
+      <h2 id="korbTitel">🧺 Mein Korb</h2>
+      <div id="korbInhalt"></div>
+    </div>
+  </div>
+</div>
+
+<div id="overlay"><div id="modal"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   WORTLISTE – hier dauerhaft ändern
+   Pro Zeile:  englisches Wort ; Mehrzahl ; Bild
+   - Mehrzahl "-" = ohne Anzahl (z. B. cheese, bread)
+   - Bild = Emoji oder eingebautes Bild: crisps, fishfingers, orangejuice, water
+   ===================================================================== */
+const STANDARD_LISTE =
+`# englisches Wort ; Mehrzahl (oder -) ; Bild
+apple ; apples ; 🍎
+banana ; bananas ; 🍌
+egg ; eggs ; 🥚
+carrot ; carrots ; 🥕
+tomato ; tomatoes ; 🍅
+cheese ; - ; 🧀
+bread ; - ; 🍞
+sweets ; - ; 🍬
+crisps ; - ; crisps
+ice-cream ; - ; 🍦
+orange juice ; - ; orangejuice
+fish fingers ; - ; fishfingers
+water ; - ; water`;
+
+/* =====================================================================
+   WEITERE LEBENSMITTEL – füllen die leeren Fächer im Laden.
+   Sie kommen NIE auf den Einkaufszettel. Gleiches Format wie oben.
+   Bewusst weggelassen: Dinge, die man mit einem Lernwort verwechseln
+   könnte (z. B. Schokolade/Kekse ↔ sweets, Orange ↔ orange juice).
+   ===================================================================== */
+const STANDARD_ABLENKUNG =
+`# englisches Wort ; Mehrzahl (oder -) ; Bild
+pear ; pears ; 🍐
+grapes ; - ; 🍇
+strawberry ; strawberries ; 🍓
+watermelon ; watermelons ; 🍉
+lemon ; lemons ; 🍋
+pineapple ; pineapples ; 🍍
+cherry ; cherries ; 🍒
+peach ; peaches ; 🍑
+kiwi ; kiwis ; 🥝
+coconut ; coconuts ; 🥥
+avocado ; avocados ; 🥑
+broccoli ; - ; 🥦
+cucumber ; cucumbers ; 🥒
+sweetcorn ; - ; 🌽
+potato ; potatoes ; 🥔
+mushroom ; mushrooms ; 🍄
+milk ; - ; 🥛
+honey ; - ; 🍯
+croissant ; croissants ; 🥐
+pizza ; pizzas ; 🍕
+rice ; - ; 🍚
+spaghetti ; - ; 🍝
+chicken ; - ; 🍗
+meat ; - ; 🥩`;
+
+const einst = { anzahl:5, maxMenge:3, wortZeigen:true, liste:STANDARD_LISTE, ablenkung:STANDARD_ABLENKUNG };
+
+/* ---------- eingebaute Bilder ---------- */
+const BILDER = {
+  crisps:`<svg viewBox="0 0 64 64"><path d="M14 10 L50 10 L47 58 L17 58 Z" fill="#e53935" stroke="#1d2340" stroke-width="3" stroke-linejoin="round"/><path d="M14 10 l4.5 -4 4.5 4 4.5 -4 4.5 4 4.5 -4 4.5 4 4.5 -4 4.5 4" fill="none" stroke="#1d2340" stroke-width="2.5"/><ellipse cx="32" cy="34" rx="12" ry="10" fill="#ffcc29" stroke="#1d2340" stroke-width="2"/><ellipse cx="28" cy="33" rx="5" ry="3.5" fill="#f5a623"/><ellipse cx="36" cy="37" rx="4" ry="3" fill="#f5a623"/></svg>`,
+  fishfingers:`<svg viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="42" rx="5" fill="#1e88e5" stroke="#1d2340" stroke-width="3"/><rect x="11" y="19" width="42" height="9" rx="4.5" fill="#ffb74d" stroke="#1d2340" stroke-width="2"/><rect x="11" y="31" width="42" height="9" rx="4.5" fill="#ffb74d" stroke="#1d2340" stroke-width="2"/><path d="M38 47 q7 -6 14 0 q-7 6 -14 0z M38 47 l-5 -4 v8z" fill="#fff"/></svg>`,
+  orangejuice:`<svg viewBox="0 0 64 64"><path d="M18 20 L32 8 L46 20 Z" fill="#ffe0b2" stroke="#1d2340" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="20" width="28" height="40" rx="2" fill="#ff8a1f" stroke="#1d2340" stroke-width="3"/><circle cx="32" cy="40" r="10" fill="#ffcc29" stroke="#1d2340" stroke-width="2"/><path d="M32 30 v20 M22 40 h20 M25 33 l14 14 M39 33 l-14 14" stroke="#ff8a1f" stroke-width="1.6"/></svg>`,
+  water:`<svg viewBox="0 0 64 64"><rect x="26" y="3" width="12" height="8" rx="2" fill="#1e6fd9" stroke="#1d2340" stroke-width="2.5"/><path d="M27 11 h10 v6 q9 5 9 14 v24 q0 6 -6 6 h-16 q-6 0 -6 -6 v-24 q0 -9 9 -14z" fill="#b3e5fc" stroke="#1d2340" stroke-width="3"/><rect x="18" y="34" width="28" height="13" fill="#fff" stroke="#1d2340" stroke-width="2"/><path d="M27 43 q5 -8 10 0" fill="none" stroke="#1e6fd9" stroke-width="2.5"/></svg>`
+};
+const KIND_SVG = `<svg viewBox="0 0 50 50"><ellipse cx="25" cy="46" rx="15" ry="3.5" fill="rgba(0,0,0,.18)"/><rect x="14" y="24" width="20" height="19" rx="7" fill="#7b4dd6" stroke="#1d2340" stroke-width="2.2"/><circle cx="24" cy="15" r="10.5" fill="#ffd2a6" stroke="#1d2340" stroke-width="2.2"/><path d="M13.5 14 q10 -15 21 0 q-5 -5 -10.5 -4 q-6 -1 -10.5 4z" fill="#8a4b20" stroke="#1d2340" stroke-width="1.5"/><circle cx="20" cy="16" r="1.7" fill="#1d2340"/><circle cx="28" cy="16" r="1.7" fill="#1d2340"/><path d="M20 20.5 q4 3.2 8 0" stroke="#1d2340" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M30 31 h15 l-2.5 11 h-10z" fill="#ffcc29" stroke="#1d2340" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 31 q4.5 -7 9 0" fill="none" stroke="#1d2340" stroke-width="2.2"/></svg>`;
+const FRAU_SVG = `<svg viewBox="0 0 60 60"><circle cx="30" cy="12" r="7" fill="#c0392b" stroke="#1d2340" stroke-width="2"/><rect x="16" y="34" width="28" height="22" rx="9" fill="#1a9e55" stroke="#1d2340" stroke-width="2.2"/><circle cx="30" cy="26" r="12" fill="#f1c27d" stroke="#1d2340" stroke-width="2.2"/><path d="M18 24 q12 -16 24 0 q-6 -6 -12 -5 q-6 -1 -12 5z" fill="#c0392b" stroke="#1d2340" stroke-width="1.5"/><circle cx="25.5" cy="27" r="1.8" fill="#1d2340"/><circle cx="34.5" cy="27" r="1.8" fill="#1d2340"/><path d="M25 32 q5 4 10 0" stroke="#1d2340" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="25" y="40" width="10" height="6" rx="1.5" fill="#fff" stroke="#1d2340" stroke-width="1.2"/></svg>`;
+const KASSE_SVG = `<svg viewBox="0 0 40 40"><rect x="5" y="16" width="30" height="18" rx="3" fill="#cfd8dc" stroke="#1d2340" stroke-width="2.5"/><rect x="10" y="5" width="20" height="10" rx="2" fill="#263238" stroke="#1d2340" stroke-width="2"/><rect x="12" y="7" width="16" height="6" fill="#69f0ae"/><circle cx="12" cy="22" r="2" fill="#1d2340"/><circle cx="20" cy="22" r="2" fill="#1d2340"/><circle cx="28" cy="22" r="2" fill="#1d2340"/><circle cx="12" cy="28" r="2" fill="#1d2340"/><circle cx="20" cy="28" r="2" fill="#1d2340"/><circle cx="28" cy="28" r="2" fill="#1d2340"/></svg>`;
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const mischen = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function bildHTML(bild){
+  const k = String(bild).toLowerCase().replace(/[\s_-]/g,'');
+  if(BILDER[k]) return `<span class="bild">${BILDER[k]}</span>`;
+  return `<span class="bild">${esc(bild)}</span>`;
+}
+
+/* ---------- Sprachausgabe (im Browser eingebaut) ---------- */
+const sprachOk = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let stimmen = [];
+function ladeStimmen(){ if(sprachOk) stimmen = window.speechSynthesis.getVoices(); }
+if(sprachOk){ ladeStimmen(); window.speechSynthesis.onvoiceschanged = ladeStimmen; }
+function sprich(text){
+  if(!sprachOk) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.85;
+    const v = stimmen.find(s=>/^en[-_]GB/i.test(s.lang)) || stimmen.find(s=>/^en/i.test(s.lang));
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- Wortliste einlesen ---------- */
+const COLS=20, ROWS=13, Z=50;
+function parseListe(text, maxPlaetze, gesehen, name){
+  gesehen = gesehen || new Set();
+  const fehler=[], liste=[];
+  const wo = name ? name+', ' : '';
+  text.split(/\r?\n/).forEach((zeile,nr)=>{
+    const t = zeile.trim();
+    if(!t || t.startsWith('#')) return;
+    const p = t.split(';').map(s=>s.trim());
+    const en = p[0];
+    if(!en){ fehler.push(`${wo}Zeile ${nr+1}: Das englische Wort fehlt.`); return; }
+    if(gesehen.has(en.toLowerCase())){ fehler.push(`${wo}Zeile ${nr+1}: «${en}» kommt doppelt vor.`); return; }
+    gesehen.add(en.toLowerCase());
+    const pl = p[1] || '-';
+    liste.push({ en, pl, bild: p[2] || '❓', zaehlbar: pl !== '-' });
+  });
+  if(maxPlaetze){
+    if(liste.length < 3) fehler.push('Wortliste: Es braucht mindestens 3 Wörter.');
+    if(liste.length > maxPlaetze) fehler.push(`Wortliste: Im Laden haben höchstens ${maxPlaetze} Artikel Platz (jetzt: ${liste.length}).`);
+  }
+  return {liste, fehler};
+}
+function parseBeide(lernText, ablenkText){
+  const gesehen=new Set();
+  const a=parseListe(lernText, slots.length, gesehen, 'Wortliste');
+  const b=parseListe(ablenkText, 0, gesehen, 'Weitere Lebensmittel');
+  return {lern:a.liste, ablenk:b.liste, fehler:[...a.fehler,...b.fehler]};
+}
+
+/* ---------- Ladenplan ---------- */
+let grid=[]; const slots=[];
+const KASSE_ZELLEN=[[10,1],[10,2],[10,3],[11,3],[11,1],[11,2]];
+const TUER_ZELLEN=[[12,16],[12,17]];
+function baueKarte(){
+  grid=[]; slots.length=0;
+  for(let r=0;r<ROWS;r++){
+    const row=[];
+    for(let c=0;c<COLS;c++){
+      row.push({t:(r===0||r===ROWS-1||c===0||c===COLS-1)?'wall':'floor'});
+    }
+    grid.push(row);
+  }
+  const fach=(r,c)=>{ grid[r][c]={t:'shelf',slot:slots.length}; slots.push({r,c,item:-1,el:null}); };
+  for(let c=4;c<=15;c++) fach(1,c);
+  [[4,3],[4,12],[7,3],[7,12]].forEach(([r,c0])=>{ for(let c=c0;c<c0+5;c++) fach(r,c); });
+  [[10,1],[10,2],[10,3],[11,3]].forEach(([r,c])=>grid[r][c]={t:'counter'});
+  [[11,1],[11,2]].forEach(([r,c])=>grid[r][c]={t:'cashier'});
+  TUER_ZELLEN.forEach(([r,c])=>grid[r][c]={t:'door'});
+}
+baueKarte();
+const istFrei=(r,c)=> r>=0&&r<ROWS&&c>=0&&c<COLS&&grid[r][c].t==='floor';
+
+/* ---------- Spielzustand ---------- */
+let woerter=[], zettel=[], korb={}, bezahlt=false, versuche=0, abgehakt=new Set();
+let sp={x:16,y:11}, pfad=[], ankunft=null, blick=1;
+
+/* ---------- Laden zeichnen ---------- */
+const stage=$('stage');
+let spielerEl, markerEl, tuerEl;
+function el(cls,r,c,w,h,html){
+  const d=document.createElement('div'); d.className=cls;
+  d.style.left=c*Z+'px'; d.style.top=r*Z+'px'; d.style.width=w*Z+'px'; d.style.height=h*Z+'px';
+  if(html) d.innerHTML=html; stage.appendChild(d); return d;
+}
+function baueLaden(){
+  stage.innerHTML='';
+  el('wand oben',0,0,COLS,1,'<span>🛒 SUPERMARKET 🛒</span>');
+  el('wand',1,0,1,ROWS-2); el('wand',1,COLS-1,1,ROWS-2);
+  el('wand unten',ROWS-1,0,COLS,1);
+  tuerEl=el('tuer',ROWS-1,16,2,1,'<span>EXIT</span>');
+  el('regal kuehl',1,4,12,1);
+  [[4,3],[4,12],[7,3],[7,12]].forEach(([r,c])=>el('regal holz',r,c,5,1));
+  slots.forEach(s=>{ s.el=el('fach',s.r,s.c,1,1); });
+  el('theke schild',10,1,3,1,'<span>CHECKOUT</span>');
+  el('theke',11,3,1,1,KASSE_SVG);
+  el('kassiererin',11,1,2,1,FRAU_SVG);
+  markerEl=el('marker',0,0,1,1);
+  spielerEl=el('spieler',0,0,1,1,KIND_SVG);
+}
+function fuelleRegale(){
+  slots.forEach(s=>{ s.item=-1; s.el.innerHTML=''; });
+  const plaetze=mischen(slots.map((_,i)=>i));
+  woerter.forEach((w,i)=>{ const s=slots[plaetze[i]]; s.item=i; s.el.innerHTML=bildHTML(w.bild); });
+}
+function zeichneSpieler(){
+  spielerEl.style.transform=`translate(${sp.x*Z}px,${sp.y*Z}px)`;
+  spielerEl.firstElementChild.style.transform=`scaleX(${blick})`;
+}
+
+/* ---------- Einpassen (Laptop & Tablet) ---------- */
+let skala=1;
+function einpassen(){
+  const wrap=$('stagewrap'), sizer=$('sizer');
+  const gestapelt=window.matchMedia('(max-width:999px)').matches;
+  const breit=wrap.clientWidth;
+  const hoch=gestapelt ? window.innerHeight*0.72 : window.innerHeight-document.querySelector('.topbar').offsetHeight-40;
+  skala=Math.max(0.2,Math.min(breit/1000,hoch/650));
+  sizer.style.width=1000*skala+'px'; sizer.style.height=650*skala+'px';
+  stage.style.transform=`scale(${skala})`;
+}
+window.addEventListener('resize',einpassen);
+window.addEventListener('orientationchange',()=>setTimeout(einpassen,200));
+
+/* ---------- Wege suchen ---------- */
+function suchePfad(start,istZiel){
+  const key=(r,c)=>r*COLS+c, prev=new Map(), q=[start];
+  prev.set(key(start.r,start.c),null);
+  while(q.length){
+    const cur=q.shift();
+    if(istZiel(cur.r,cur.c)){
+      const weg=[]; let k=key(cur.r,cur.c), z=cur;
+      while(prev.get(k)!==null){ weg.unshift(z); z=prev.get(k); k=key(z.r,z.c); }
+      return weg;
+    }
+    for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){
+      const r=cur.r+dr, c=cur.c+dc;
+      if(istFrei(r,c)&&!prev.has(key(r,c))){ prev.set(key(r,c),cur); q.push({r,c}); }
+    }
+  }
+  return null;
+}
+function aktuelleZelle(){ return pfad.length ? pfad[0] : {r:Math.round(sp.y),c:Math.round(sp.x)}; }
+function geheZu(istZiel,cb,markZelle){
+  const start=aktuelleZelle();
+  const weg=suchePfad(start,istZiel);
+  if(!weg){ zeigeToast('Dorthin kommst du nicht.'); return; }
+  pfad = pfad.length ? [pfad[0],...weg] : weg;
+  ankunft=cb||null;
+  if(markZelle){
+    markerEl.style.left=markZelle.c*Z+'px'; markerEl.style.top=markZelle.r*Z+'px';
+    markerEl.classList.add('an'); clearTimeout(geheZu.t); geheZu.t=setTimeout(()=>markerEl.classList.remove('an'),700);
+  }
+  if(!pfad.length && ankunft){ const f=ankunft; ankunft=null; f(); }
+}
+function geheZuObjekt(zellen,cb){
+  geheZu((r,c)=>zellen.some(([zr,zc])=>Math.abs(zr-r)+Math.abs(zc-c)===1),cb);
+}
+
+/* ---------- Bewegung ---------- */
+const TEMPO=5.5; let zuletzt=performance.now();
+function schleife(t){
+  const dt=Math.min(0.05,(t-zuletzt)/1000); zuletzt=t;
+  if(pfad.length){
+    const z=pfad[0], dx=z.c-sp.x, dy=z.r-sp.y, d=Math.hypot(dx,dy), s=TEMPO*dt;
+    if(Math.abs(dx)>0.01) blick=dx<0?-1:1;
+    if(d<=s){
+      sp.x=z.c; sp.y=z.r; pfad.shift();
+      if(!pfad.length&&ankunft){ const f=ankunft; ankunft=null; f(); }
+    }else{ sp.x+=dx/d*s; sp.y+=dy/d*s; }
+    zeichneSpieler();
+  }
+  requestAnimationFrame(schleife);
+}
+
+/* ---------- Tippen & Tasten ---------- */
+stage.addEventListener('click',e=>{
+  if(modalOffen()) return;
+  const rect=stage.getBoundingClientRect();
+  const c=Math.floor((e.clientX-rect.left)/skala/Z), r=Math.floor((e.clientY-rect.top)/skala/Z);
+  if(r<0||r>=ROWS||c<0||c>=COLS) return;
+  tippeZelle(r,c);
+});
+function tippeZelle(r,c){
+  const z=grid[r][c];
+  if(z.t==='floor') geheZu((rr,cc)=>rr===r&&cc===c,null,{r,c});
+  else if(z.t==='shelf'){
+    const s=slots[z.slot];
+    if(s.item<0){ zeigeToast('Dieses Fach ist leer.'); return; }
+    geheZuObjekt([[r,c]],()=>oeffneArtikel(s.item));
+  }
+  else if(z.t==='counter'||z.t==='cashier') geheZuObjekt(KASSE_ZELLEN,kasse);
+  else if(z.t==='door') geheZuObjekt(TUER_ZELLEN,tuer);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modalOffen()&&$('modal').dataset.art==='artikel'){ schliesseModal(); return; }
+  const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+  if(!d||modalOffen()) return;
+  e.preventDefault();
+  if(pfad.length) return;
+  const r=Math.round(sp.y)+d[0], c=Math.round(sp.x)+d[1];
+  if(d[1]){ blick=d[1]; zeichneSpieler(); }
+  if(istFrei(r,c)){ pfad=[{r,c}]; ankunft=null; return; }
+  const z=grid[r]&&grid[r][c]; if(!z) return;
+  if(z.t==='shelf'){ const s=slots[z.slot]; if(s.item>=0) oeffneArtikel(s.item); else zeigeToast('Dieses Fach ist leer.'); }
+  else if(z.t==='counter'||z.t==='cashier') kasse();
+  else if(z.t==='door') tuer();
+});
+
+/* ---------- Toast & Fenster ---------- */
+function zeigeToast(text){
+  const t=$('toast'); t.textContent=text; t.classList.add('an');
+  clearTimeout(zeigeToast.t); zeigeToast.t=setTimeout(()=>t.classList.remove('an'),2600);
+}
+const modalOffen=()=>$('overlay').classList.contains('an');
+function oeffneModal(art){ $('modal').dataset.art=art||''; $('overlay').classList.add('an'); }
+function schliesseModal(){ $('overlay').classList.remove('an'); $('modal').onclick=null; }
+function dialog(html,knoepfe,art){
+  const m=$('modal');
+  m.innerHTML=html+'<div class="fuss">'+knoepfe.map((k,j)=>`<button class="btn ${k.k||''}" data-j="${j}">${k.t}</button>`).join('')+'</div>';
+  m.onclick=e=>{
+    const b=e.target.closest('[data-j]'); if(!b) return;
+    const f=knoepfe[+b.dataset.j].f; schliesseModal(); if(f) f();
+  };
+  oeffneModal(art);
+}
+function kassenText(html){
+  return `<div class="kasse-dialog"><div class="frau">${FRAU_SVG}</div><div class="sprechblase">${html}</div></div>`;
+}
+
+/* ---------- Einkaufszettel & Korb ---------- */
+function zettelText(z){
+  const w=woerter[z.i];
+  if(!w.zaehlbar) return w.en;
+  return z.menge===1 ? '1 '+w.en : z.menge+' '+w.pl;
+}
+function zeigeZettel(){
+  const ul=$('zettelListe');
+  ul.innerHTML=zettel.map((z,j)=>`
+    <li class="${abgehakt.has(j)?'erledigt':''}">
+      <button class="haken" data-h="${j}" aria-label="abhaken">${abgehakt.has(j)?'✓':''}</button>
+      <span class="zeile" data-s="${j}">${esc(zettelText(z))}</span>
+      ${sprachOk?`<button class="laut" data-s="${j}" aria-label="anhören">🔊</button>`:''}
+    </li>`).join('');
+}
+$('zettelListe').addEventListener('click',e=>{
+  const h=e.target.closest('[data-h]');
+  if(h){ const j=+h.dataset.h; abgehakt.has(j)?abgehakt.delete(j):abgehakt.add(j); zeigeZettel(); return; }
+  const s=e.target.closest('[data-s]');
+  if(s) sprich(zettelText(zettel[+s.dataset.s]));
+});
+function zeigeKorb(){
+  const eintraege=Object.keys(korb).map(Number).filter(i=>korb[i]>0);
+  const total=eintraege.reduce((a,i)=>a+korb[i],0);
+  $('korbTitel').textContent=`🧺 Mein Korb (${total})`;
+  if(!eintraege.length){ $('korbInhalt').innerHTML='<div class="korb-leer">Dein Korb ist noch leer.</div>'; return; }
+  $('korbInhalt').innerHTML='<div class="korb-liste">'+eintraege.map(i=>{
+    const w=woerter[i];
+    return `<div class="korb-eintrag">
+      <span data-l="${i}">${bildHTML(w.bild)}</span>
+      <span class="txt">${einst.wortZeigen?esc(w.en):''}</span>
+      ${w.zaehlbar?`<span class="mal">× ${korb[i]}</span>`:''}
+      <button class="btn klein" data-m="${i}" ${bezahlt?'disabled':''} aria-label="zurücklegen">−</button>
+    </div>`;}).join('')+'</div>';
+}
+$('korbInhalt').addEventListener('click',e=>{
+  const l=e.target.closest('[data-l]'); if(l){ sprich(woerter[+l.dataset.l].en); return; }
+  const m=e.target.closest('[data-m]');
+  if(m&&!bezahlt){ const i=+m.dataset.m; korb[i]=Math.max(0,(korb[i]||0)-1); zeigeKorb(); }
+});
+
+/* ---------- Artikel am Regal ---------- */
+function oeffneArtikel(i){
+  if(bezahlt){ zeigeToast('Du hast schon bezahlt. Geh zum Ausgang (EXIT)!'); return; }
+  const w=woerter[i], m=$('modal');
+  const render=()=>{
+    const n=korb[i]||0;
+    let h=`<div class="artikel-bild">${bildHTML(w.bild)}</div>`;
+    if(einst.wortZeigen) h+=`<div class="artikel-wort">${esc(w.en)}</div>`;
+    if(sprachOk) h+=`<button class="btn" data-a="laut">🔊 Anhören</button>`;
+    if(w.zaehlbar){
+      h+=`<div class="zaehler">
+        <button class="btn rund rot" data-a="minus" ${n===0?'disabled':''} aria-label="eins weniger">−</button>
+        <div class="anzahl"><small>Im Korb</small><b>${n}</b></div>
+        <button class="btn rund gruen" data-a="plus" ${n>=9?'disabled':''} aria-label="eins mehr">+</button>
+      </div>`;
+    }else{
+      h+= n ? `<p class="info">✅ Ist in deinem Korb.</p><button class="btn rot" data-a="raus">Aus dem Korb nehmen</button>`
+            : `<p></p><button class="btn gruen" data-a="rein">🧺 In den Korb legen</button>`;
+    }
+    h+=`<div class="fuss"><button class="btn gelb" data-a="fertig">Fertig ✓</button></div>`;
+    m.innerHTML=h;
+  };
+  render();
+  m.onclick=e=>{
+    const b=e.target.closest('[data-a]'); if(!b||b.disabled) return;
+    const a=b.dataset.a;
+    if(a==='laut') sprich(w.en);
+    else if(a==='plus'){ korb[i]=(korb[i]||0)+1; render(); zeigeKorb(); }
+    else if(a==='minus'){ korb[i]=Math.max(0,(korb[i]||0)-1); render(); zeigeKorb(); }
+    else if(a==='rein'){ korb[i]=1; render(); zeigeKorb(); }
+    else if(a==='raus'){ korb[i]=0; render(); zeigeKorb(); }
+    else if(a==='fertig') schliesseModal();
+  };
+  oeffneModal('artikel');
+}
+
+/* ---------- Kasse ---------- */
+function zurueckInDenLaden(){ geheZu((r,c)=>r===8&&c===9,null); }
+function kasse(){
+  if(bezahlt){
+    dialog(kassenText('Du hast schon bezahlt. Der Ausgang <b>EXIT</b> ist rechts unten.'),[{t:'OK',k:'gelb'}]); return;
+  }
+  const imKorb=Object.keys(korb).map(Number).filter(i=>korb[i]>0);
+  if(!imKorb.length){
+    dialog(kassenText('<span class="en">Hello!</span><br>Dein Korb ist ja noch leer. Hol zuerst die Sachen von deinem Einkaufszettel.'),
+      [{t:'Zurück in den Laden',k:'gelb',f:zurueckInDenLaden}]);
+    return;
+  }
+  versuche++;
+  let fehlt=false, falscheAnzahl=false, zuviel=false;
+  zettel.forEach(z=>{ const n=korb[z.i]||0; if(n===0) fehlt=true; else if(n!==z.menge) falscheAnzahl=true; });
+  imKorb.forEach(i=>{ if(!zettel.some(z=>z.i===i)) zuviel=true; });
+  if(!fehlt&&!falscheAnzahl&&!zuviel){
+    bezahlt=true; tuerEl.classList.add('offen'); zeigeKorb();
+    sprich('Thanks a lot! Goodbye!');
+    dialog(kassenText('<span class="en">Thanks a lot!</span><br>Super, alles stimmt! Du hast bezahlt.<br>Jetzt darfst du durch den Ausgang <b>EXIT</b> rechts unten hinausgehen.'),
+      [{t:'OK',k:'gruen'}]);
+  }else{
+    const tipps=[];
+    if(fehlt) tipps.push('Es fehlt noch etwas.');
+    if(falscheAnzahl) tipps.push('Bei etwas stimmt die Anzahl nicht.');
+    if(zuviel) tipps.push('Du hast etwas im Korb, das nicht auf dem Zettel steht.');
+    dialog(kassenText('Hmm, da stimmt noch etwas nicht:<ul>'+tipps.map(t=>`<li>${t}</li>`).join('')+'</ul>Schau nochmals genau auf deinen Einkaufszettel!'),
+      [{t:'Zurück in den Laden',k:'gelb',f:zurueckInDenLaden}]);
+  }
+}
+
+/* ---------- Ausgang ---------- */
+function tuer(){
+  if(!bezahlt){
+    dialog(kassenText('Halt! Zuerst musst du an der Kasse bezahlen.<br>Die Kasse <b>CHECKOUT</b> ist links unten.'),[{t:'OK',k:'gelb'}]);
+    return;
+  }
+  const c=Math.abs(Math.round(sp.x)-16)<=Math.abs(Math.round(sp.x)-17)?16:17;
+  pfad=[{r:12,c}];
+  ankunft=()=>{ spielerEl.style.display='none'; sieg(); };
+}
+function sieg(){
+  const txt = versuche===1 ? 'Du warst nur einmal an der Kasse und alles hat gestimmt.'
+                           : `Du warst ${versuche} Mal an der Kasse.`;
+  dialog(`<div class="gross-emoji">🎉🛍️</div><h2>Geschafft!</h2><p>Du hast alles richtig eingekauft.<br>${txt}</p>`,
+    [{t:'🔄 Nochmals spielen',k:'gruen',f:neuesSpiel}]);
+}
+
+/* ---------- Neues Spiel ---------- */
+function neuesSpiel(){
+  const {lern,ablenk}=parseBeide(einst.liste,einst.ablenkung);
+  // Lernwörter kommen alle in den Laden; freie Fächer werden mit weiteren Lebensmitteln gefüllt
+  const frei=Math.max(0,slots.length-lern.length);
+  woerter=[...lern, ...mischen(ablenk.slice()).slice(0,frei)];
+  fuelleRegale();
+  const n=Math.min(einst.anzahl,lern.length);
+  // Nur Lernwörter (Index < lern.length) kommen auf den Zettel
+  zettel=mischen(lern.map((_,i)=>i)).slice(0,n).map(i=>({
+    i, menge: woerter[i].zaehlbar ? 1+Math.floor(Math.random()*einst.maxMenge) : 1
+  }));
+  korb={}; bezahlt=false; versuche=0; abgehakt=new Set();
+  pfad=[]; ankunft=null; sp={x:16,y:11}; blick=-1;
+  tuerEl.classList.remove('offen'); spielerEl.style.display='';
+  zeichneSpieler(); zeigeZettel(); zeigeKorb();
+}
+
+/* ---------- Anleitung ---------- */
+function anleitung(){
+  dialog(`<div class="gross-emoji">🛒</div><h2>Einkaufen auf Englisch</h2>
+    <ol>
+      <li>Lies deinen <b>Einkaufszettel</b>.${sprachOk?' Tippe auf 🔊, dann hörst du das Wort.':''}</li>
+      <li>Tippe im Laden auf ein Regal. Deine Figur läuft hin.</li>
+      <li>Lege die richtigen Sachen in den <b>Korb</b> – in der richtigen Anzahl!</li>
+      <li>Geh zur Kasse <b>CHECKOUT</b>. Die Verkäuferin kontrolliert deinen Korb.</li>
+      <li>Wenn alles stimmt, darfst du durch den Ausgang <b>EXIT</b> hinaus.</li>
+    </ol>
+    <p style="font-size:16px">Am Laptop kannst du auch mit den Pfeiltasten laufen.</p>`,
+    [{t:'Los geht\'s! ▶',k:'gruen'}]);
+}
+
+/* ---------- Einstellungen (Lehrperson) ---------- */
+function einstellungen(){
+  const m=$('modal');
+  const opt=(von,bis,wert)=>{ let s=''; for(let i=von;i<=bis;i++) s+=`<option value="${i}" ${i===wert?'selected':''}>${i}</option>`; return s; };
+  m.innerHTML=`<div class="einst">
+    <h2 style="text-align:center">⚙️ Einstellungen für Lehrpersonen</h2>
+    <label>Anzahl Artikel auf dem Zettel <select id="eAnzahl">${opt(3,8,einst.anzahl)}</select></label>
+    <label>Höchstmenge pro Artikel <select id="eMenge">${opt(1,5,einst.maxMenge)}</select></label>
+    <label><input type="checkbox" id="eWort" ${einst.wortZeigen?'checked':''}>Englisches Wort beim Artikel und im Korb anzeigen</label>
+    <label for="eListe">Wortliste</label>
+    <p class="hilfe">Pro Zeile ein Artikel: <code>englisches Wort ; Mehrzahl ; Bild</code><br>
+      Wörter ohne Anzahl (z. B. cheese, bread): als Mehrzahl einen Strich <code>-</code> setzen.<br>
+      Bild: ein Emoji (z. B. 🍐) oder ein eingebautes Bild: <code>crisps</code>, <code>fishfingers</code>, <code>orangejuice</code>, <code>water</code>.<br>
+      Zeilen mit <code>#</code> am Anfang werden ignoriert. Höchstens ${slots.length} Artikel.</p>
+    <textarea id="eListe" rows="12" spellcheck="false">${esc(einst.liste)}</textarea>
+    <label for="eAblenk">Weitere Lebensmittel im Laden</label>
+    <p class="hilfe">Füllen die leeren Fächer. Sie kommen nie auf den Einkaufszettel, man kann sie aber in den Korb legen.
+      Gleiches Format wie oben. Stehen hier mehr als freie Fächer da, wird jedes Spiel zufällig ausgewählt.<br>
+      Achtung: Nichts aufnehmen, das man mit einem Lernwort verwechseln könnte (z. B. Schokolade bei «sweets»).</p>
+    <textarea id="eAblenk" rows="8" spellcheck="false">${esc(einst.ablenkung)}</textarea>
+    <div id="eFehler" class="fehler"></div>
+    <p class="hilfe">Es wird nichts gespeichert: Die Änderungen gelten, bis die Seite neu geladen wird.
+      Dauerhaft ändern: Datei mit einem Texteditor öffnen und die Liste im Abschnitt «WORTLISTE» ersetzen.</p>
+    <div class="fuss">
+      <button class="btn" data-a="abbr">Abbrechen</button>
+      <button class="btn gelb" data-a="std">Standardlisten einsetzen</button>
+      <button class="btn gruen" data-a="ok">Übernehmen &amp; neues Spiel</button>
+    </div></div>`;
+  m.onclick=e=>{
+    const b=e.target.closest('[data-a]'); if(!b) return;
+    const a=b.dataset.a;
+    if(a==='abbr') schliesseModal();
+    else if(a==='std'){ $('eListe').value=STANDARD_LISTE; $('eAblenk').value=STANDARD_ABLENKUNG; $('eFehler').textContent=''; }
+    else if(a==='ok'){
+      const text=$('eListe').value, ablenk=$('eAblenk').value;
+      const {fehler}=parseBeide(text,ablenk);
+      if(fehler.length){ $('eFehler').textContent=fehler.join('\n'); return; }
+      einst.liste=text; einst.ablenkung=ablenk; einst.anzahl=+$('eAnzahl').value; einst.maxMenge=+$('eMenge').value; einst.wortZeigen=$('eWort').checked;
+      schliesseModal(); neuesSpiel();
+    }
+  };
+  oeffneModal('einst');
+}
+
+/* ---------- Knöpfe oben ---------- */
+$('btnNeu').addEventListener('click',()=>{ if(!modalOffen()) neuesSpiel(); });
+$('btnHilfe').addEventListener('click',()=>{ if(!modalOffen()) anleitung(); });
+$('btnEinst').addEventListener('click',()=>{ if(!modalOffen()) einstellungen(); });
+
+/* ---------- Start ---------- */
+baueLaden();
+einpassen();
+neuesSpiel();
+requestAnimationFrame(schleife);
+anleitung();
+})();
+</script>
+</body>
+</html>
